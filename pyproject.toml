@@ -1,0 +1,14 @@
+[project]
+name = "rain-in-australia-analysis"
+version = "0.1.0"
+description = "INS 605 Data Analysis II project for predicting next-day rain in Australia."
+requires-python = ">=3.10"
+dependencies = [
+    "kagglehub",
+    "matplotlib",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+    "seaborn",
+    "jupyter"
+]
