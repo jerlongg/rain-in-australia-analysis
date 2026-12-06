@@ -728,6 +728,7 @@
         <div class="metric"><b>40</b><small>grid fits in total</small></div>
         <div class="metric"><b>1</b><small>test-set evaluation</small></div>
         <div class="note">The test set is not used for tuning, threshold selection, or model choice.</div>
+        <div class="note"><b>Defaults:</b> LogReg C = 1.0 / global median; HistGB 0.1 / 100 trees / 31 leaves / no L2. <b>Selected:</b> C = 0.1 / Location; HistGB 0.05 / 300 / 63 / L2 10.</div>
       </div>
     </div>
   </div>
@@ -743,7 +744,8 @@
   <div class="content center">
     <table class="tbl" style="margin-top:4px">
       <tr><th>Model</th><th>Configuration</th><th class="num">Val ROC-AUC</th><th class="num">Val PR-AUC</th></tr>
-      <tr><td>LogReg</td><td>C = 0.1 · Location median · heavy kept</td><td class="num">0.8686</td><td class="num">0.6762</td></tr>
+      <tr><td>LogReg</td><td>Default: C = 1.0 · global median · heavy kept</td><td class="num">0.8671</td><td class="num">0.6722</td></tr>
+      <tr class="hl"><td>LogReg</td><td>Selected: C = 0.1 · Location median · heavy kept</td><td class="num">0.8686</td><td class="num">0.6762</td></tr>
       <tr><td>LogReg</td><td>C = 0.1 · overall median</td><td class="num">0.8673</td><td class="num">0.6723</td></tr>
       <tr><td>LogReg</td><td>C = 0.1 · drop heavy fields</td><td class="num">0.8588</td><td class="num">0.6616</td></tr>
       <tr><td>HistGB</td><td>Best grid point</td><td class="num">0.8949</td><td class="num">0.7286</td></tr>
@@ -755,7 +757,7 @@
     </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>The top grid point is 0.8949, but the simplest model within 0.001 is 0.8941 and far smaller. The gap between families — 0.8686 vs 0.8941 — is the real story.</p></aside>
+  <aside class="notes"><p>The default LogReg was 0.8671; tuning moved it to 0.8686. The top HistGB grid point is 0.8949, but the simplest model within 0.001 is 0.8941 and far smaller. The gap between families — 0.8686 vs 0.8941 — is the real story.</p></aside>
 </section>
 
 <!-- 21 · ABLATION -->
@@ -1115,24 +1117,20 @@
   <div class="content">
     <div class="split-even center-grid" style="margin-top:2px">
       <div class="stack">
-        <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Logistic regression · 16 fits</h3>
-        <table class="tbl tiny compact">
-          <tr><th>C</th><th>Median</th><th>Heavy</th><th class="num">AUC</th></tr>
-          <tr class="hl"><td>0.1</td><td>Location</td><td>keep</td><td class="num">0.8686</td></tr>
-          <tr><td>1.0</td><td>Location</td><td>keep</td><td class="num">0.8684</td></tr>
-          <tr><td>10.0</td><td>Location</td><td>keep</td><td class="num">0.8684</td></tr>
-          <tr><td>0.01</td><td>Location</td><td>keep</td><td class="num">0.8683</td></tr>
-          <tr><td>0.1</td><td>Overall</td><td>keep</td><td class="num">0.8673</td></tr>
-          <tr><td>0.1</td><td>Location</td><td>drop</td><td class="num">0.8610</td></tr>
-          <tr><td>0.1</td><td>Overall</td><td>drop</td><td class="num">0.8588</td></tr>
+        <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Search space and selected settings</h3>
+        <table class="tbl tiny compact" style="font-size:10.8px">
+          <tr><th>Model</th><th>Setting</th><th>Default</th><th>Searched</th><th>Selected</th></tr>
+          <tr><td>LogReg</td><td>C</td><td>1.0</td><td>0.01 / 0.1 / 1 / 10</td><td>0.1</td></tr>
+          <tr><td>LogReg</td><td>Median</td><td>global</td><td>global / Location</td><td>Location</td></tr>
+          <tr><td>LogReg</td><td>Heavy</td><td>keep</td><td>keep / drop</td><td>keep</td></tr>
+          <tr><td>HistGB</td><td>LR</td><td>0.1</td><td>0.02 / 0.05</td><td>0.05</td></tr>
+          <tr><td>HistGB</td><td>Trees</td><td>100</td><td>300 / 600</td><td>300</td></tr>
+          <tr><td>HistGB</td><td>Leaves</td><td>31</td><td>63 / 127 / 255</td><td>63</td></tr>
+          <tr><td>HistGB</td><td>L2</td><td>0</td><td>1 / 10</td><td>10</td></tr>
+          <tr><td>HistGB</td><td>Min leaf</td><td>20</td><td>50</td><td>50</td></tr>
         </table>
-        <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:8px">HistGradientBoosting · top rows</h3>
-        <table class="tbl tiny compact">
-          <tr><th>lr</th><th>trees</th><th>leaves</th><th class="num">AUC</th></tr>
-          <tr><td>0.02</td><td>600</td><td>127</td><td class="num">0.8949</td></tr>
-          <tr><td>0.02</td><td>600</td><td>63</td><td class="num">0.8943</td></tr>
-          <tr class="hl"><td>0.05</td><td>300</td><td>63</td><td class="num">0.8941</td></tr>
-        </table>
+        <div class="note" style="margin-top:6px">Scores: LogReg default <b>0.8671 / 0.6722</b> → selected <b>0.8686 / 0.6762</b>. HistGB default <b>0.8902 / 0.7178</b> → selected <b>0.8941 / 0.7264</b>.</div>
+        <div class="hint">Full 16 + 24 row grids: model/tuning_logreg.csv and model/tuning_hgb.csv</div>
       </div>
       <div class="stack">
         <h3 style="font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em">Lowest 5 stations by AUC</h3>
@@ -1157,7 +1155,7 @@
     </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>The full 16 and 24 fit grids are in the notebook and the saved CSV files. The selected HistGB is the simplest row within 0.001 of the top.</p></aside>
+  <aside class="notes"><p>Default, searched and selected settings for both models. The full 16 and 24 row grids are in the saved CSV files.</p></aside>
 </section>
 
 <!-- 36 · REPRODUCIBILITY -->
@@ -1173,7 +1171,7 @@
         </div>
         <div class="card">
           <div class="kicker">Saved models</div>
-          <p><span class="small">model/hgb_final.pkl</span> · <span class="small">logreg_final.pkl</span> · <span class="small">metadata.json</span> · test predictions. Load with <span class="small">cloudpickle</span>.</p>
+          <p><span class="small">model/hgb_final.pkl</span> · <span class="small">logreg_final.pkl</span> · <span class="small">metadata.json</span> · test predictions · tuning grids. Load with <span class="small">cloudpickle</span>.</p>
         </div>
         <div class="card">
           <div class="kicker">Colab vs local</div>
