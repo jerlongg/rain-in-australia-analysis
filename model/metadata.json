@@ -1,0 +1,59 @@
+{
+  "target": "RainTomorrow",
+  "feature_columns": [
+    "Location",
+    "MinTemp",
+    "MaxTemp",
+    "Rainfall",
+    "Evaporation",
+    "Sunshine",
+    "WindGustDir",
+    "WindGustSpeed",
+    "WindDir9am",
+    "WindDir3pm",
+    "WindSpeed9am",
+    "WindSpeed3pm",
+    "Humidity9am",
+    "Humidity3pm",
+    "Pressure9am",
+    "Pressure3pm",
+    "Cloud9am",
+    "Cloud3pm",
+    "Temp9am",
+    "Temp3pm",
+    "RainToday",
+    "Month"
+  ],
+  "best_hgb": {
+    "l2_regularization": 10.0,
+    "learning_rate": 0.05,
+    "max_iter": 300,
+    "max_leaf_nodes": 63,
+    "min_samples_leaf": 50
+  },
+  "best_logreg": {
+    "C": 0.1,
+    "drop_heavy": false,
+    "group_col": "Location"
+  },
+  "threshold": 0.5623635390180104,
+  "test_metrics": {
+    "roc_auc": 0.8913198366109467,
+    "pr_auc": 0.7598370396724208,
+    "recall_rain": 0.7514302623791674
+  },
+  "rows": {
+    "train": 99499,
+    "val": 21341,
+    "test": 21353
+  },
+  "dates": {
+    "train_end": "2015-01-11",
+    "test_start": "2016-04-08"
+  },
+  "versions": {
+    "python": "3.12.3",
+    "sklearn": "1.9.1",
+    "pandas": "3.1.1"
+  }
+}
