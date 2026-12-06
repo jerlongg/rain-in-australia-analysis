@@ -19,7 +19,7 @@
     --amber:#B45309;
     --amber-soft:#FFFBEB;
     --white:#FFFFFF;
-    --total:"35";
+    --total:"36";
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:#0B1220;overflow:hidden}
@@ -181,6 +181,8 @@
     background:white;padding:8px}
   .fig-scroll img{display:block;width:auto;height:auto;max-width:none;margin:0 auto}
   .slide img{cursor:zoom-in}
+  .fseq{font-size:11.5px;line-height:1.3;overflow-x:auto;margin-top:2px}
+  .fseq mjx-container{font-size:100%!important}
   .hint{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin-top:4px}
   .lightbox{position:fixed;inset:0;background:rgba(15,23,42,.94);z-index:60;display:none;overflow:auto;padding:24px}
   .lightbox.open{display:block}
@@ -283,7 +285,7 @@
         <div class="toc-desc">Findings, limitations, next steps, references, Q&amp;A.</div>
       </a>
       <a class="toc-part" href="#32">
-        <div class="toc-top"><span class="toc-num">A</span><span class="toc-title">Appendix</span><span class="toc-range">32–35</span></div>
+        <div class="toc-top"><span class="toc-num">A</span><span class="toc-title">Appendix</span><span class="toc-range">32–36</span></div>
         <div class="toc-desc">Dataset dictionary, full matrix, tuning grids, reproducibility.</div>
       </a>
     </div>
@@ -1084,9 +1086,31 @@
   <aside class="notes"><p>The two matrices agree on the near-duplicate temperature and pressure pairs. The biggest Pearson–Spearman gaps are the skewed Rainfall pairs.</p></aside>
 </section>
 
-<!-- 34 · TUNING AND STATIONS -->
-<section class="slide" data-section="Appendix" data-title="Tuning and Stations">
+<!-- 34 · FORMULA SHEET -->
+<section class="slide" data-section="Appendix" data-title="Formula Sheet">
   <span class="eyebrow">Appendix · A3</span>
+  <h2>Formula Sheet</h2>
+  <p class="sub">The equations behind the models, metrics and intervals, in one place.</p>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;align-items:start">
+      <div class="card"><div class="kicker">Logistic link</div><div class="fseq">$$ p=\frac{1}{1+e^{-(\beta_0+\mathbf{x}^{\top}\boldsymbol{\beta})}} $$</div><div class="fseq">$$ \mathcal{L}=-\frac{1}{n}\sum_i\left[y_i\log p_i+(1-y_i)\log(1-p_i)\right] $$</div></div>
+      <div class="card"><div class="kicker">HistGB update</div><div class="fseq">$$ F_m(\mathbf{x})=F_{m-1}(\mathbf{x})+\nu\,h_m(\mathbf{x}) $$</div><div class="fseq">$$ p=\sigma(F(\mathbf{x})) $$</div></div>
+      <div class="card"><div class="kicker">F1 and threshold</div><div class="fseq">$$ F_1=\frac{2PR}{P+R} $$</div><div class="fseq">$$ t^{\star}=\arg\max_t F_1(t) $$</div></div>
+      <div class="card"><div class="kicker">ROC</div><div class="fseq">$$ \mathrm{TPR}=\frac{TP}{TP+FN} $$</div><div class="fseq">$$ \mathrm{FPR}=\frac{FP}{FP+TN} $$</div></div>
+      <div class="card"><div class="kicker">Precision and recall</div><div class="fseq">$$ P=\frac{TP}{TP+FP},\quad R=\frac{TP}{TP+FN} $$</div></div>
+      <div class="card"><div class="kicker">Average precision</div><div class="fseq">$$ \mathrm{AP}=\sum_n (R_n-R_{n-1})P_n $$</div></div>
+      <div class="card"><div class="kicker">AUC</div><div class="fseq">$$ \mathrm{AUC}=P(s_+>s_-) $$</div></div>
+      <div class="card"><div class="kicker">Bootstrap interval</div><div class="fseq">$$ \hat\theta_b^{*}=\theta(\mathbf{x}_b^{*}) $$</div><div class="fseq">$$ \mathrm{CI}_{95\%}=[q_{2.5},q_{97.5}] $$</div></div>
+      <div class="card"><div class="kicker">Association</div><div class="fseq">$$ \rho_s=1-\frac{6\sum d_i^2}{n(n^2-1)} $$</div><div class="fseq">$$ V=\sqrt{\frac{\chi^2}{n\min(r-1,k-1)}} $$</div></div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
+  <aside class="notes"><p>A static formula sheet for the PDF and for Q&amp;A. The web version also reveals formulas on the main slides.</p></aside>
+</section>
+
+<!-- 35 · TUNING AND STATIONS -->
+<section class="slide" data-section="Appendix" data-title="Tuning and Stations">
+  <span class="eyebrow">Appendix · A4</span>
   <h2>Tuning and Stations</h2>
   <div class="content">
     <div class="split-even center-grid" style="margin-top:2px">
@@ -1136,9 +1160,9 @@
   <aside class="notes"><p>The full 16 and 24 fit grids are in the notebook and the saved CSV files. The selected HistGB is the simplest row within 0.001 of the top.</p></aside>
 </section>
 
-<!-- 35 · REPRODUCIBILITY -->
+<!-- 36 · REPRODUCIBILITY -->
 <section class="slide" data-section="Appendix" data-title="Reproducibility">
-  <span class="eyebrow">Appendix · A4</span>
+  <span class="eyebrow">Appendix · A5</span>
   <h2>Reproducibility</h2>
   <div class="content">
     <div class="split-even" style="margin-top:2px">

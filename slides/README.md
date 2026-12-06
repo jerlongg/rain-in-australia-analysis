@@ -10,8 +10,8 @@ python3 -m http.server 8000
 # http://localhost:8000
 ```
 
-The deck is 35 slides: title, contents, 26 main slides, conclusion, references,
-Q&A, and four appendix slides. It is designed for 16:9 (1280 × 720) and scales
+The deck is 36 slides: title, contents, 26 main slides, conclusion, references,
+Q&A, and five appendix slides (including a visible formula sheet). It is designed for 16:9 (1280 × 720) and scales
 to the browser window.
 
 Every figure from the notebook is included. Tall figures (the 49-station
