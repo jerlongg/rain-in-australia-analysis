@@ -598,9 +598,9 @@
     <div class="split" style="grid-template-columns:1.3fr .7fr;margin-top:2px">
       <div class="fig"><img src="assets/binned_all.svg" alt="Nine decile rain-rate curves with 95% Wilson intervals."></div>
       <div class="stack" style="justify-content:center">
-        <div class="note"><b>Monotonic:</b> Sunshine, Humidity3pm, Cloud9am/3pm, Pressure.</div>
-        <div class="note"><b>Mostly monotonic:</b> Rainfall (bin ρ +0.70).</div>
-        <div class="note amber"><b>Non-monotonic:</b> Temp9am (bin ρ −0.50).</div>
+        <div class="note"><b>Monotonic:</b> Sunshine, Humidity3pm, Cloud9am/3pm, Pressure, Temp3pm, WindGustSpeed.</div>
+        <div class="note"><b>Mostly monotonic:</b> Rainfall (+0.70), MinTemp (+0.62).</div>
+        <p class="small" style="margin-top:4px">Outside this nine-panel view: Temp9am is the clearest non-monotonic case in the full 16-field screen (bin ρ −0.50).</p>
         <details class="math">
           <summary>Show formula</summary>
           <div class="eq">$$ \frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}} $$</div>
@@ -610,7 +610,7 @@
     </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>This is the notebook's full 3 by 3 decile figure: nine features, not four. The right rail summarises the shapes.</p></aside>
+  <aside class="notes"><p>This is the notebook's full 3 by 3 decile figure: nine features, not four. The rail names only those nine; Temp9am is the full-screen exception, noted separately.</p></aside>
 </section>
 
 <!-- 16 · CORRELATION AND REDUNDANCY -->
