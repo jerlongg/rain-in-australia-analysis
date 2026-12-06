@@ -1,0 +1,495 @@
+{
+  "threshold": 0.5623635390180104,
+  "oof_f1": 0.6698503115826858,
+  "test_auc": 0.8913198366109467,
+  "test_ap": 0.7598370396724208,
+  "test_auc_logreg": 0.8609712557228547,
+  "test_ap_logreg": 0.6956546808208088,
+  "accuracy": 0.8307966093757317,
+  "precision": 0.6181434599156118,
+  "recall": 0.7514302623791674,
+  "f1": 0.6783011307986823,
+  "tn": 13931,
+  "fp": 2353,
+  "fn": 1260,
+  "tp": 3809,
+  "n_test": 21353,
+  "n_rain_test": 5069,
+  "majority_accuracy": 0.7626094693954011,
+  "val_auc": 0.8940533861536832,
+  "val_ap": 0.7263993123951552,
+  "boot": {
+    "auc_ci": [
+      0.8864496554241383,
+      0.8961324681867439
+    ],
+    "ap_ci": [
+      0.749320208010061,
+      0.7707662838851757
+    ],
+    "recall_ci": [
+      0.7392536840055917,
+      0.7620749269165824
+    ],
+    "auc_se": 0.0025273918053441,
+    "diff_mean": 0.030341106973859895,
+    "diff_ci": [
+      0.027081836874155094,
+      0.033747256807552896
+    ],
+    "diff_win_share": 1.0
+  },
+  "per_station": {
+    "auc_min": 0.7265170044258095,
+    "auc_max": 0.9621568945915219,
+    "recall_min": 0.4722222222222222,
+    "recall_max": 0.8961038961038961,
+    "corr_rain_recall": 0.6345037801233772
+  },
+  "sun_groups": {
+    "has_sun_auc": 0.8934188055907698,
+    "has_sun_recall": 0.7615556263946446,
+    "no_sun_auc": 0.8880263197214875,
+    "no_sun_recall": 0.7349896480331263,
+    "has_sun_n": 13047,
+    "no_sun_n": 8306
+  },
+  "split": {
+    "train_rows": 99499,
+    "val_rows": 21341,
+    "test_rows": 21353,
+    "train_start": "2007-11-01",
+    "train_end": "2015-01-11",
+    "val_start": "2015-01-12",
+    "val_end": "2016-04-07",
+    "test_start": "2016-04-08",
+    "test_end": "2017-06-25",
+    "rain_train": 0.22555000552769375,
+    "rain_val": 0.2045827280820955,
+    "rain_test": 0.2373905306045989
+  },
+  "raw_rows": 145460,
+  "clean_rows": 142193,
+  "stations": 49,
+  "missing_share": {
+    "Sunshine": 0.47692924405561454,
+    "Evaporation": 0.42789026182723483,
+    "Cloud3pm": 0.4015246882757942,
+    "Cloud9am": 0.3773533155640573,
+    "Pressure9am": 0.09855618771669492,
+    "Pressure3pm": 0.09832410878172625
+  },
+  "station_missing_counts": {
+    "Sunshine": 19,
+    "Evaporation": 16,
+    "Cloud": 12,
+    "Pressure": 4,
+    "Wind gust": 2
+  },
+  "split_missing": {
+    "sunshine": [
+      0.4201423794185832,
+      0.5317464036361932,
+      0.7409583870813625
+    ],
+    "evaporation": [
+      0.3832037420757852,
+      0.491448385736376,
+      0.6209927858200754
+    ]
+  },
+  "per_station_table": [
+    {
+      "Location": "Newcastle",
+      "n": 430,
+      "rain_rate": 0.2465,
+      "auc": 0.7265,
+      "recall": 0.5189,
+      "no_sun": true
+    },
+    {
+      "Location": "NorfolkIsland",
+      "n": 401,
+      "rain_rate": 0.3392,
+      "auc": 0.7911,
+      "recall": 0.6912,
+      "no_sun": false
+    },
+    {
+      "Location": "SalmonGums",
+      "n": 441,
+      "rain_rate": 0.1633,
+      "auc": 0.8316,
+      "recall": 0.5556,
+      "no_sun": true
+    },
+    {
+      "Location": "GoldCoast",
+      "n": 425,
+      "rain_rate": 0.2259,
+      "auc": 0.8323,
+      "recall": 0.6979,
+      "no_sun": true
+    },
+    {
+      "Location": "Albany",
+      "n": 430,
+      "rain_rate": 0.3395,
+      "auc": 0.8378,
+      "recall": 0.7945,
+      "no_sun": false
+    },
+    {
+      "Location": "Williamtown",
+      "n": 416,
+      "rain_rate": 0.2788,
+      "auc": 0.8405,
+      "recall": 0.6207,
+      "no_sun": false
+    },
+    {
+      "Location": "Hobart",
+      "n": 444,
+      "rain_rate": 0.2568,
+      "auc": 0.8442,
+      "recall": 0.693,
+      "no_sun": false
+    },
+    {
+      "Location": "Melbourne",
+      "n": 422,
+      "rain_rate": 0.2678,
+      "auc": 0.8496,
+      "recall": 0.7611,
+      "no_sun": false
+    },
+    {
+      "Location": "Launceston",
+      "n": 440,
+      "rain_rate": 0.2545,
+      "auc": 0.8534,
+      "recall": 0.5982,
+      "no_sun": true
+    },
+    {
+      "Location": "Townsville",
+      "n": 438,
+      "rain_rate": 0.153,
+      "auc": 0.8547,
+      "recall": 0.597,
+      "no_sun": false
+    },
+    {
+      "Location": "Tuggeranong",
+      "n": 440,
+      "rain_rate": 0.2205,
+      "auc": 0.8557,
+      "recall": 0.5876,
+      "no_sun": true
+    },
+    {
+      "Location": "MelbourneAirport",
+      "n": 444,
+      "rain_rate": 0.2523,
+      "auc": 0.8575,
+      "recall": 0.7054,
+      "no_sun": false
+    },
+    {
+      "Location": "Wollongong",
+      "n": 434,
+      "rain_rate": 0.2189,
+      "auc": 0.8624,
+      "recall": 0.7053,
+      "no_sun": true
+    },
+    {
+      "Location": "Penrith",
+      "n": 433,
+      "rain_rate": 0.1709,
+      "auc": 0.8645,
+      "recall": 0.6757,
+      "no_sun": true
+    },
+    {
+      "Location": "Cairns",
+      "n": 396,
+      "rain_rate": 0.346,
+      "auc": 0.8646,
+      "recall": 0.8686,
+      "no_sun": false
+    },
+    {
+      "Location": "Watsonia",
+      "n": 438,
+      "rain_rate": 0.258,
+      "auc": 0.8656,
+      "recall": 0.7788,
+      "no_sun": false
+    },
+    {
+      "Location": "CoffsHarbour",
+      "n": 444,
+      "rain_rate": 0.277,
+      "auc": 0.8697,
+      "recall": 0.7886,
+      "no_sun": false
+    },
+    {
+      "Location": "SydneyAirport",
+      "n": 441,
+      "rain_rate": 0.2449,
+      "auc": 0.8742,
+      "recall": 0.7963,
+      "no_sun": false
+    },
+    {
+      "Location": "NorahHead",
+      "n": 444,
+      "rain_rate": 0.2815,
+      "auc": 0.8766,
+      "recall": 0.776,
+      "no_sun": true
+    },
+    {
+      "Location": "Sale",
+      "n": 440,
+      "rain_rate": 0.1886,
+      "auc": 0.8783,
+      "recall": 0.7229,
+      "no_sun": false
+    },
+    {
+      "Location": "Canberra",
+      "n": 442,
+      "rain_rate": 0.2036,
+      "auc": 0.8788,
+      "recall": 0.6111,
+      "no_sun": false
+    },
+    {
+      "Location": "Sydney",
+      "n": 444,
+      "rain_rate": 0.259,
+      "auc": 0.8797,
+      "recall": 0.713,
+      "no_sun": false
+    },
+    {
+      "Location": "Woomera",
+      "n": 434,
+      "rain_rate": 0.0829,
+      "auc": 0.882,
+      "recall": 0.4722,
+      "no_sun": false
+    },
+    {
+      "Location": "Cobar",
+      "n": 432,
+      "rain_rate": 0.1644,
+      "auc": 0.8834,
+      "recall": 0.6901,
+      "no_sun": false
+    },
+    {
+      "Location": "WaggaWagga",
+      "n": 411,
+      "rain_rate": 0.2287,
+      "auc": 0.8889,
+      "recall": 0.6383,
+      "no_sun": false
+    },
+    {
+      "Location": "MountGinini",
+      "n": 443,
+      "rain_rate": 0.3047,
+      "auc": 0.8896,
+      "recall": 0.8148,
+      "no_sun": true
+    },
+    {
+      "Location": "Richmond",
+      "n": 443,
+      "rain_rate": 0.1896,
+      "auc": 0.8901,
+      "recall": 0.6786,
+      "no_sun": true
+    },
+    {
+      "Location": "Portland",
+      "n": 442,
+      "rain_rate": 0.3982,
+      "auc": 0.8905,
+      "recall": 0.8864,
+      "no_sun": false
+    },
+    {
+      "Location": "BadgerysCreek",
+      "n": 426,
+      "rain_rate": 0.1854,
+      "auc": 0.8921,
+      "recall": 0.7089,
+      "no_sun": true
+    },
+    {
+      "Location": "Walpole",
+      "n": 429,
+      "rain_rate": 0.4033,
+      "auc": 0.8932,
+      "recall": 0.8786,
+      "no_sun": true
+    },
+    {
+      "Location": "Ballarat",
+      "n": 444,
+      "rain_rate": 0.2883,
+      "auc": 0.8947,
+      "recall": 0.8594,
+      "no_sun": true
+    },
+    {
+      "Location": "Albury",
+      "n": 439,
+      "rain_rate": 0.221,
+      "auc": 0.9041,
+      "recall": 0.7423,
+      "no_sun": true
+    },
+    {
+      "Location": "Dartmoor",
+      "n": 443,
+      "rain_rate": 0.3431,
+      "auc": 0.9048,
+      "recall": 0.8289,
+      "no_sun": false
+    },
+    {
+      "Location": "MountGambier",
+      "n": 434,
+      "rain_rate": 0.3548,
+      "auc": 0.9056,
+      "recall": 0.8961,
+      "no_sun": false
+    },
+    {
+      "Location": "Bendigo",
+      "n": 440,
+      "rain_rate": 0.2227,
+      "auc": 0.9078,
+      "recall": 0.7755,
+      "no_sun": true
+    },
+    {
+      "Location": "AliceSprings",
+      "n": 435,
+      "rain_rate": 0.0897,
+      "auc": 0.9091,
+      "recall": 0.5641,
+      "no_sun": false
+    },
+    {
+      "Location": "Brisbane",
+      "n": 439,
+      "rain_rate": 0.1868,
+      "auc": 0.9123,
+      "recall": 0.7683,
+      "no_sun": false
+    },
+    {
+      "Location": "Moree",
+      "n": 444,
+      "rain_rate": 0.1486,
+      "auc": 0.914,
+      "recall": 0.7424,
+      "no_sun": false
+    },
+    {
+      "Location": "Mildura",
+      "n": 444,
+      "rain_rate": 0.1194,
+      "auc": 0.9148,
+      "recall": 0.7358,
+      "no_sun": false
+    },
+    {
+      "Location": "Perth",
+      "n": 444,
+      "rain_rate": 0.25,
+      "auc": 0.9227,
+      "recall": 0.7568,
+      "no_sun": false
+    },
+    {
+      "Location": "Adelaide",
+      "n": 441,
+      "rain_rate": 0.2381,
+      "auc": 0.9239,
+      "recall": 0.819,
+      "no_sun": false
+    },
+    {
+      "Location": "Witchcliffe",
+      "n": 438,
+      "rain_rate": 0.3493,
+      "auc": 0.9264,
+      "recall": 0.8693,
+      "no_sun": true
+    },
+    {
+      "Location": "Nhil",
+      "n": 444,
+      "rain_rate": 0.1847,
+      "auc": 0.9272,
+      "recall": 0.7927,
+      "no_sun": true
+    },
+    {
+      "Location": "PerthAirport",
+      "n": 444,
+      "rain_rate": 0.214,
+      "auc": 0.9314,
+      "recall": 0.8105,
+      "no_sun": false
+    },
+    {
+      "Location": "Katherine",
+      "n": 433,
+      "rain_rate": 0.1824,
+      "auc": 0.9323,
+      "recall": 0.7089,
+      "no_sun": true
+    },
+    {
+      "Location": "Darwin",
+      "n": 443,
+      "rain_rate": 0.2777,
+      "auc": 0.9326,
+      "recall": 0.8537,
+      "no_sun": false
+    },
+    {
+      "Location": "Nuriootpa",
+      "n": 441,
+      "rain_rate": 0.2517,
+      "auc": 0.9329,
+      "recall": 0.7748,
+      "no_sun": false
+    },
+    {
+      "Location": "PearceRAAF",
+      "n": 436,
+      "rain_rate": 0.2202,
+      "auc": 0.9354,
+      "recall": 0.8229,
+      "no_sun": false
+    },
+    {
+      "Location": "Uluru",
+      "n": 440,
+      "rain_rate": 0.1068,
+      "auc": 0.9622,
+      "recall": 0.7021,
+      "no_sun": true
+    }
+  ]
+}

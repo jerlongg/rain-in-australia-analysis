@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Will it Rain Tomorrow? — INS 605 Final Project</title>
+<style>
+  :root{
+    --ink:#0F172A;
+    --slate:#334155;
+    --muted:#64748B;
+    --line:#E2E8F0;
+    --soft:#F8FAFC;
+    --blue:#2563EB;
+    --blue-soft:#EFF6FF;
+    --blue-mid:#DBEAFE;
+    --amber:#F59E0B;
+    --amber-soft:#FFFBEB;
+    --amber-mid:#FEF3C7;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;background:#0B1220;overflow:hidden}
+  body{
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  #stage{
+    position:absolute;left:50%;top:50%;
+    width:1280px;height:720px;
+    transform:translate(-50%,-50%);
+    transform-origin:center center;
+    counter-reset:slide;
+    background:var(--white);
+    box-shadow:0 30px 80px rgba(0,0,0,.35);
+  }
+  .slide{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    padding:54px 64px 50px;
+    background:var(--white);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transform:translateY(6px);
+    transition:opacity .22s ease,transform .22s ease;
+    counter-increment:slide;
+  }
+  .slide.active{opacity:1;visibility:visible;pointer-events:auto;transform:none;z-index:2}
+  .slide.title{
+    background:
+      radial-gradient(920px 620px at 84% 8%, rgba(37,99,235,.20), transparent 62%),
+      radial-gradient(720px 520px at 4% 100%, rgba(232,197,122,.07), transparent 60%),
+      var(--ink);
+    color:var(--white);
+    padding:46px 72px 42px;
+    overflow:hidden;
+  }
+  .title .topline{
+    position:relative;z-index:2;
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.13);
+    padding-bottom:13px;
+  }
+  .title .dotfield{
+    position:absolute;right:0;bottom:0;width:460px;height:460px;
+    background-image:radial-gradient(circle, rgba(255,255,255,.16) 1.3px, transparent 1.4px);
+    background-size:25px 25px;
+    opacity:.30;pointer-events:none;
+  }
+  .eyebrow{
+    font-size:11px;font-weight:650;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--blue);
+  }
+  .title .eyebrow{color:#E8C57A}
+  .title .topline .tag{
+    font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#94A3B8;
+    background:none;padding:0;border-radius:0;
+  }
+  .cover-grid{
+    position:relative;z-index:2;
+    display:grid;grid-template-columns:1.52fr .48fr;gap:54px;
+    margin-top:72px;flex:1;min-height:0;
+  }
+  .cover-left{display:flex;flex-direction:column;justify-content:center}
+  .cover-left h1{
+    margin:0;
+    font-family:Georgia,"Times New Roman",serif;
+    font-weight:400;font-size:78px;line-height:1.02;letter-spacing:-.04em;
+    color:#F8FAFC;
+  }
+  .cover-left h1 em{font-style:italic;color:#E8C57A}
+  .cover-sub{margin-top:22px;max-width:700px;font-size:21px;line-height:1.45;color:#CBD5E1}
+  .cover-rule{width:64px;height:2px;background:#E8C57A;margin:32px 0 20px}
+  .cover-names{font-size:15px;color:#E2E8F0;letter-spacing:.01em}
+  .cover-meta{margin-top:8px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#94A3B8}
+  .cover-right{
+    display:flex;flex-direction:column;justify-content:center;
+    border-left:1px solid rgba(255,255,255,.14);padding-left:32px;
+  }
+  .cover-stat{padding:13px 0;border-bottom:1px solid rgba(255,255,255,.10)}
+  .cover-stat:last-of-type{border-bottom:0}
+  .cover-stat b{
+    display:block;font-family:Georgia,"Times New Roman",serif;
+    font-size:38px;font-weight:400;line-height:1;color:#fff;
+  }
+  .cover-stat small{
+    display:block;margin-top:5px;font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:#94A3B8;
+  }
+  .cover-note{margin-top:16px;font-size:11px;line-height:1.5;color:#94A3B8;max-width:230px}
+  h2{
+    margin:6px 0 0;
+    font-size:39px;line-height:1.12;letter-spacing:-.035em;font-weight:700;
+    max-width:1120px;
+  }
+  h3{font-size:19px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
+  p{margin:0}
+  .lead{font-size:20px;line-height:1.45;color:var(--slate)}
+  .sub{font-size:14.5px;line-height:1.45;color:var(--muted)}
+  .small{font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .tiny{font-size:11px;line-height:1.4;color:var(--muted)}
+  .accent{color:var(--blue)}
+  .amber{color:var(--amber)}
+  .content{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:20px}
+  .foot{
+    position:absolute;left:64px;right:64px;bottom:20px;
+    display:flex;justify-content:space-between;align-items:center;
+    border-top:1px solid var(--line);padding-top:9px;
+    font-size:11px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);
+  }
+  .foot .pg::after{content:counter(slide,decimal-leading-zero) " / 19"}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .grid2 > *,.grid3 > *,.grid4 > *{min-width:0}
+  .figure-wrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px 0}
+  .figure-wrap img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+  .img-full{width:100%;height:auto;display:block}
+  .caption{margin-top:8px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .kpis{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+    margin:12px 0 8px;
+  }
+  .kpi{padding:12px 18px;border-right:1px solid var(--line)}
+  .kpi:last-child{border-right:0}
+  .kpi b{display:block;font-size:32px;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+  .kpi span{display:block;margin-top:5px;font-size:10.5px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
+  .callout{
+    border-left:3px solid var(--blue);background:var(--soft);
+    padding:14px 18px;font-size:13.5px;line-height:1.5;color:var(--slate);
+  }
+  .callout b{color:var(--ink)}
+  .callout.amber{border-left-color:var(--amber);background:var(--amber-soft)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .chip{
+    border:1px solid var(--line);border-radius:999px;padding:6px 11px;
+    font-size:12px;color:var(--slate);background:var(--white);white-space:nowrap;
+  }
+  .chip b{color:var(--ink)}
+  .obj{
+    display:grid;grid-template-columns:34px 1fr;gap:13px;
+    padding:9px 0;border-bottom:1px solid var(--line);
+  }
+  .obj:last-child{border-bottom:0}
+  .obj .n{font-size:10px;font-weight:700;letter-spacing:.10em;color:var(--blue);padding-top:3px}
+  .obj b{font-size:15.5px;display:block}
+  .obj p{font-size:12.5px;line-height:1.35;color:var(--muted);margin-top:2px}
+  .scope{
+    margin-top:20px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:12.5px;line-height:1.55;color:var(--muted);
+  }
+  .table{width:100%;border-collapse:collapse;font-size:16px}
+  .table th{
+    font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+    text-align:left;padding:0 10px 8px;border-bottom:1px solid var(--line);font-weight:600;
+  }
+  .table td{padding:10px 10px;border-bottom:1px solid var(--line);color:var(--slate)}
+  .table.large{font-size:17px}
+  .table.large td{padding:14px 10px}
+  .table td:first-child{color:var(--ink)}
+  .table tr.hl td{background:var(--blue-soft)}
+  .table tr.hl td:first-child{font-weight:650}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0 22px}
+  .pipe .step{
+    position:relative;background:var(--soft);border:1px solid var(--line);
+    border-radius:8px;padding:13px 15px;
+  }
+  .pipe .step:not(:last-child)::after{
+    content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);
+    color:var(--muted);font-size:14px;background:var(--white);padding:0 2px;
+  }
+  .pipe .k{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  .pipe .step b{display:block;font-size:15px;margin:4px 0 3px}
+  .pipe .step p{font-size:11.5px;line-height:1.35;color:var(--muted)}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .card{border:1px solid var(--line);border-radius:10px;padding:18px 20px;background:var(--white)}
+  .card.blue{border-top:3px solid var(--blue)}
+  .card.amber{border-top:3px solid var(--amber)}
+  .card.amber h3{color:#B45309}
+  .card p{font-size:13px;line-height:1.45;color:var(--slate)}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .tag{font-size:10px;letter-spacing:.07em;text-transform:uppercase;background:#F1F5F9;color:#475569;padding:3px 7px;border-radius:999px}
+  .metric-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0 14px}
+  .metric-strip .m{padding:11px 16px;border-right:1px solid var(--line)}
+  .metric-strip .m:last-child{border-right:0}
+  .metric-strip .m b{display:block;font-size:29px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .metric-strip .m span{display:block;margin-top:4px;font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted)}
+  .cm{
+    display:grid;grid-template-columns:78px 1fr 1fr;grid-template-rows:26px 1fr 1fr;
+    gap:6px;width:100%;max-width:430px;
+  }
+  .cm .head{
+    display:flex;align-items:flex-end;justify-content:center;
+    font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+    text-align:center;padding-bottom:2px;
+  }
+  .cm .side{
+    display:flex;align-items:center;justify-content:flex-end;padding-right:9px;
+    font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+    text-align:right;line-height:1.25;
+  }
+  .cm .cell{
+    border-radius:6px;padding:13px 14px;display:flex;flex-direction:column;justify-content:center;
+    min-height:96px;
+  }
+  .cm .cell b{font-size:28px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+  .cm .cell span{font-size:11.5px;color:var(--muted);margin-top:5px}
+  .cm .tn{background:var(--blue-soft)}
+  .cm .tp{background:var(--blue-mid)}
+  .cm .fp{background:var(--amber-soft)}
+  .cm .fn{background:var(--amber-mid)}
+  .ci-table{width:100%;border-collapse:collapse;font-size:14.5px}
+  .ci-table th{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 8px 7px;border-bottom:1px solid var(--line)}
+  .ci-table td{padding:8px;border-bottom:1px solid var(--line);color:var(--slate)}
+  .ci-table td:first-child{color:var(--ink)}
+  .ci-table .num{font-variant-numeric:tabular-nums}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:10px}
+  .cols3 h3{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+  .cols3 ul{margin:0;padding-left:15px;font-size:13.5px;line-height:1.48;color:var(--slate)}
+  .cols3 li{margin-bottom:6px}
+  .strip{
+    display:flex;align-items:baseline;gap:14px;
+    border-top:1px solid var(--line);margin-top:auto;padding-top:13px;
+  }
+  .strip .big{font-size:46px;font-weight:700;letter-spacing:-.04em;line-height:1}
+  .strip .txt{font-size:12.5px;line-height:1.4;color:var(--muted)}
+  .two-tables{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+  .two-tables .table{font-size:12px}
+  .two-tables .table td{padding:6px 7px}
+  .two-tables .table th{padding:0 7px 5px;font-size:9px}
+  .links a{color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue-mid)}
+  .links a:hover{border-bottom-color:var(--blue)}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 26px;margin-top:34px;max-width:940px}
+  .qa-topic{border-top:2px solid var(--blue);padding-top:9px}
+  .qa-topic b{display:block;font-size:14px;margin-bottom:3px}
+  .qa-topic span{display:block;font-size:12.5px;line-height:1.4;color:var(--muted)}
+  /* HUD */
+  #progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--blue);z-index:200;transition:width .2s ease}
+  #notes{
+    position:fixed;left:0;right:0;bottom:0;z-index:300;
+    background:var(--white);color:var(--ink);
+    border-top:3px solid var(--blue);
+    padding:16px 24px 20px;
+    max-height:34vh;overflow:auto;
+    transform:translateY(105%);transition:transform .25s ease;
+    box-shadow:0 -18px 40px rgba(0,0,0,.2);
+  }
+  body.notes-open #notes{transform:none}
+  #notes .nh{display:flex;gap:14px;align-items:baseline;margin-bottom:6px}
+  #notes .nh b{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+  #notes .nh span{font-size:11px;color:var(--muted)}
+  #notes .nb{font-size:13.5px;line-height:1.55;color:var(--slate);max-width:1000px}
+  #notes .nb p{margin:0 0 7px}
+  .notes{display:none}
+  @media print{
+    html,body{background:#fff;overflow:visible;height:auto}
+    #stage{position:static;width:auto;height:auto;transform:none!important;box-shadow:none;counter-reset:slide}
+    .slide{
+      position:relative;display:flex!important;
+      opacity:1!important;visibility:visible!important;transform:none!important;
+      width:1280px;height:720px;page-break-after:always;break-after:page;
+    }
+    .slide:last-child{page-break-after:auto}
+    #progress,#notes{display:none!important}
+    @page{size:13.333in 7.5in;margin:0}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<div id="stage">
+
+  <!-- 1 · TITLE -->
+  <section class="slide title active" data-section="Title" data-title="Title">
+    <div class="topline">
+      <div class="eyebrow">INS 605 · Data Analysis II</div>
+      <div class="tag">Final Project</div>
+    </div>
+    <div class="dotfield" aria-hidden="true"></div>
+    <div class="cover-grid">
+      <div class="cover-left">
+        <h1>Will it rain<br><em>tomorrow?</em></h1>
+        <p class="cover-sub">Predicting next-day rain across 49 Australian weather stations.</p>
+        <div class="cover-rule"></div>
+        <p class="cover-names">Chheng Seiha · Chhaingchheng Marithina · Hen Chandaro</p>
+        <p class="cover-meta">November 2026 · 49 stations · 2007–2017</p>
+      </div>
+      <div class="cover-right">
+        <div class="cover-stat"><b>49</b><small>weather stations</small></div>
+        <div class="cover-stat"><b>142,193</b><small>station-days</small></div>
+        <div class="cover-stat"><b>22.4%</b><small>rain tomorrow</small></div>
+        <p class="cover-note">A 10-year study of missing data, time and station-level fairness.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Good morning. We predict whether it will rain tomorrow at 49 Australian weather stations.</p>
+      <p>The interesting part is not a single accuracy number. It is how much the answer depends on missing data, time, and the station you are standing at.</p>
+    </aside>
+  </section>
+
+  <!-- 2 · QUESTION -->
+  <section class="slide" data-section="Introduction" data-title="Question and objectives">
+    <div class="eyebrow">Introduction</div>
+    <h2>A forecast worth trusting —<br>not just a high score</h2>
+    <div class="content grid2" style="margin-top:26px;align-content:center">
+      <div>
+        <div class="callout" style="font-size:17px;line-height:1.45">
+          Given <b>today's weather</b> at a station, what is the probability of <b>rain tomorrow</b> (more than 1 mm)?
+        </div>
+        <p class="lead" style="margin-top:20px">Farmers, outdoor work, transport and water planning depend on the next day, not the next hour.</p>
+        <div class="scope">
+          <div><b style="color:var(--ink)">Source</b> Kaggle “Rain in Australia” (Bureau of Meteorology)</div>
+          <div style="margin-top:6px"><b style="color:var(--ink)">Scope</b> 49 stations · November 2007 to June 2017<br>One public file · no radar or satellite data · not tested after 2017</div>
+        </div>
+      </div>
+      <div>
+        <div class="obj"><div class="n">01</div><div><b>Clean and understand</b><p>Why values are missing before filling them.</p></div></div>
+        <div class="obj"><div class="n">02</div><div><b>Explore drivers</b><p>Which weather measurements actually matter.</p></div></div>
+        <div class="obj"><div class="n">03</div><div><b>Compare models</b><p>Logistic regression versus gradient boosting.</p></div></div>
+        <div class="obj"><div class="n">04</div><div><b>Quantify uncertainty</b><p>Bootstrap the test results, not just report one score.</p></div></div>
+        <div class="obj"><div class="n">05</div><div><b>Audit fairness</b><p>Does the model work equally well at every station?</p></div></div>
+      </div>
+    </div>
+    <div class="foot"><span>Introduction</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>Five objectives, but they reduce to one question: can we make a trustworthy next-day forecast from messy station data?</p>
+      <p>We deliberately keep the scope to one public dataset. No radar, no satellite, no newer data.</p>
+    </aside>
+  </section>
+
+  <!-- 3 · DATA -->
+  <section class="slide" data-section="Data" data-title="Data and time split">
+    <div class="eyebrow">Data</div>
+    <h2>142k station-days, 22% rain —<br>split by date, not at random</h2>
+    <div class="kpis">
+      <div class="kpi"><b>145,460</b><span>raw rows</span></div>
+      <div class="kpi"><b>142,193</b><span>after cleaning</span></div>
+      <div class="kpi"><b>22.4%</b><span>rain tomorrow</span></div>
+      <div class="kpi"><b>49</b><span>stations</span></div>
+    </div>
+    <div class="figure-wrap" style="max-height:320px"><img src="assets/timeline.svg" alt="Chronological train, validation and test periods"></div>
+    <div class="grid3" style="gap:16px;margin-top:2px">
+      <div class="small"><b class="accent">Cleaning.</b> Dropped 3,267 rows with no target; parsed dates; Yes/No → 1/0; added Month.</div>
+      <div class="small"><b class="accent">Why by date.</b> Adjacent days are correlated, so a random split would leak future weather into training.</div>
+      <div class="small"><b class="accent">Consequence.</b> The test period is genuinely in the future; the test rain rate is slightly higher (23.7%).</div>
+    </div>
+    <div class="foot"><span>Data</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>The split is the most important methodological choice. A random split would put adjacent days in train and test and flatter the model.</p>
+      <p>After cleaning we have 142,193 rows. Rain is 22.4% overall, so accuracy alone is misleading.</p>
+    </aside>
+  </section>
+
+  <!-- 4 · MISSING -->
+  <section class="slide" data-section="Missing data" data-title="Missing data is structural">
+    <div class="eyebrow">Missing data</div>
+    <h2>Missing data is structural, not random</h2>
+    <p class="lead" style="margin-top:10px">47.7% of Sunshine is missing — but the gaps follow the station network, not the weather.</p>
+    <div class="figure-wrap" style="max-height:360px"><img src="assets/missingness.svg" alt="Missing shares, stations without sensors, and missingness over time"></div>
+    <div class="grid3" style="gap:16px;margin-top:2px">
+      <div class="small"><b class="accent">19 stations</b> never record Sunshine; 16 never record Evaporation; 12 never record cloud.</div>
+      <div class="small"><b class="accent">Same stations:</b> Sunshine missing 42% → 53% → 74% across train, validation and test.</div>
+      <div class="small"><b class="accent">Not a rain signal:</b> rain rate is 22.8% when Sunshine is recorded and 22.1% when it is missing.</div>
+    </div>
+    <div class="caption">Training data unless noted. Panel c uses stations present in every split. Full station × field heatmap in the appendix.</div>
+    <div class="foot"><span>Missing data</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>This is the analytical centre of the project. The gaps are a property of the sensor network, not of the weather.</p>
+      <p>That is why we do not simply drop the incomplete columns. We keep them, add missing flags, and compare against dropping them later.</p>
+      <p>The test set is harder: the same stations are more incomplete in 2017 than in training.</p>
+    </aside>
+  </section>
+
+  <!-- 5 · EDA -->
+  <section class="slide" data-section="EDA" data-title="What predicts rain">
+    <div class="eyebrow">Exploratory analysis</div>
+    <h2>What predicts rain tomorrow</h2>
+    <p class="lead" style="margin-top:8px">Humidity, sunshine, cloud, pressure — and today's rain.</p>
+    <div class="figure-wrap" style="max-height:370px"><img src="assets/eda.svg" alt="Distributions and correlations of the strongest predictors"></div>
+    <div class="chips">
+      <div class="chip"><b>RainToday</b> 46.9% vs 15.1%</div>
+      <div class="chip"><b>Sunshine</b> −0.455</div>
+      <div class="chip"><b>Humidity 3pm</b> +0.450</div>
+      <div class="chip"><b>Pressure pair</b> r = 0.96</div>
+      <div class="chip"><b>Cloud pair</b> r = 0.62</div>
+    </div>
+    <div class="caption">Training data. Correlation is linear and not causal. The full 18 × 18 matrix is in the appendix.</div>
+    <div class="foot"><span>EDA</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>The signal is physically sensible: humid, cloudy, low-pressure days are more likely to be followed by rain.</p>
+      <p>RainToday is a strong persistence signal. Three of the strongest fields are also the most incomplete, which is why the next slide matters.</p>
+      <p>The pairwise matrix also shows redundant groups — the two temperatures and the two pressures move almost together.</p>
+    </aside>
+  </section>
+
+  <!-- 6 · METHOD -->
+  <section class="slide" data-section="Method" data-title="Pipeline and models">
+    <div class="eyebrow">Method</div>
+    <h2>One leak-safe pipeline, two model families</h2>
+    <div class="content" style="justify-content:center">
+      <div class="pipe">
+        <div class="step"><div class="k">01 · Impute</div><b>Flag + fill</b><p>Four missing flags. Location median, with a global fallback.</p></div>
+        <div class="step"><div class="k">02 · Encode</div><b>Categories + scale</b><p>One-hot for location and wind; standardize numerics for LogReg.</p></div>
+        <div class="step"><div class="k">03 · Model</div><b>LogReg or HistGB</b><p>Both use class weights because rain is 22% of days.</p></div>
+        <div class="step"><div class="k">04 · Validate</div><b>Train → validation → test</b><p>Tune on validation; touch the test set once.</p></div>
+      </div>
+      <div class="cards">
+        <div class="card blue">
+          <h3>Logistic regression</h3>
+          <p>A GLM with a logit link. Simple and interpretable, but linear and it needs complete, scaled data. It gives us a transparent baseline.</p>
+          <div class="tags"><span class="tag">C = 0.1</span><span class="tag">L2</span><span class="tag">balanced</span></div>
+        </div>
+        <div class="card amber">
+          <h3>HistGradientBoosting</h3>
+          <p>300 small trees built sequentially. It learns nonlinearities and interactions and handles missing values natively, without imputation.</p>
+          <div class="tags"><span class="tag">300 trees</span><span class="tag">63 leaves</span><span class="tag">L2 = 10</span></div>
+        </div>
+      </div>
+      <div class="callout" style="margin-top:16px">
+        <b>No leakage:</b> every imputer, encoder and scaler is fitted inside the pipeline on the training data only. ROC-AUC is the main ranking metric; PR-AUC is reported because the positive class is a minority.
+        <br><span style="font-size:12px;color:var(--muted)">Real extremes (371 mm rain, 135 km/h gusts) were kept — they are weather, not errors; median imputation and trees limit their influence.</span>
+      </div>
+    </div>
+    <div class="foot"><span>Method</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>We compare a global linear model with a flexible tree model on exactly the same information.</p>
+      <p>The pipeline is the safety mechanism: nothing is learned from validation or test, including the imputation values.</p>
+      <p>PR-AUC matters because a model can look good on ROC-AUC while being poor at finding the 22% of rainy days.</p>
+    </aside>
+  </section>
+
+  <!-- 7 · VALIDATION -->
+  <section class="slide" data-section="Validation" data-title="Tuning and validation">
+    <div class="eyebrow">Validation</div>
+    <h2>Keeping the heavy columns pays off; HistGB leads</h2>
+    <div class="content grid2" style="grid-template-columns:1.35fr .65fr;gap:36px;margin-top:14px;align-content:center">
+      <div>
+        <table class="table large">
+          <thead><tr><th>Model and missing-data handling</th><th class="num">Val ROC-AUC</th><th class="num">Val PR-AUC</th></tr></thead>
+          <tbody>
+            <tr><td>LogReg · drop heavy columns</td><td class="num">0.8588</td><td class="num">0.6616</td></tr>
+            <tr><td>LogReg · global median</td><td class="num">0.8673</td><td class="num">0.6723</td></tr>
+            <tr class="hl"><td>LogReg · location median</td><td class="num">0.8686</td><td class="num">0.6762</td></tr>
+            <tr><td>HistGB · default</td><td class="num">0.8902</td><td class="num">0.7178</td></tr>
+            <tr class="hl"><td>HistGB · tuned</td><td class="num">0.8941</td><td class="num">0.7264</td></tr>
+          </tbody>
+        </table>
+        <div class="small" style="margin-top:10px">Validation set · 16 LogReg fits · 24 HistGB fits · one 15-month block.</div>
+      </div>
+      <div>
+        <div class="callout" style="margin-bottom:10px"><b>+0.0098 AUC</b><br>Keep the heavy columns vs drop them.</div>
+        <div class="callout" style="margin-bottom:10px"><b>+0.0013 AUC</b><br>Location median vs global median.</div>
+        <div class="callout amber" style="margin-bottom:14px"><b>+0.0039 AUC</b><br>Tuned HistGB vs default HistGB.</div>
+        <div class="small"><b style="color:var(--ink)">Selected:</b> simplest HistGB within 0.001 of the best — 300 trees, 63 leaves, L2 10, learning rate 0.05.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:6px">
+      <b>Why it matters:</b> the ablation is the evidence for keeping the heavy columns and the missing flags, rather than dropping the most incomplete fields.
+    </div>
+    <div class="foot"><span>Validation</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>This table is the evidence for our preprocessing choice. Dropping the incomplete columns costs about 0.01 AUC; the location median is a small improvement over the global median.</p>
+      <p>HistGB is better than LogReg even with default settings. Tuning adds a little, not a lot.</p>
+      <p>We picked the simplest model within 0.001 of the best, not the single highest grid point.</p>
+    </aside>
+  </section>
+
+  <!-- 8 · RESULTS -->
+  <section class="slide" data-section="Results" data-title="Test results">
+    <div class="eyebrow">Test results</div>
+    <h2 style="font-size:34px">0.89 test AUC —<br>2,353 false alarms at the F1 threshold</h2>
+    <div class="metric-strip">
+      <div class="m"><b>0.891</b><span>ROC-AUC</span></div>
+      <div class="m"><b>0.760</b><span>PR-AUC</span></div>
+      <div class="m"><b>0.751</b><span>Recall · rain</span></div>
+      <div class="m"><b>0.618</b><span>Precision · rain</span></div>
+    </div>
+    <div class="grid2" style="grid-template-columns:430px 1fr;gap:34px;align-items:center;flex:1;min-height:0">
+      <div>
+        <div class="cm">
+          <div></div><div class="head">Predicted<br>no rain</div><div class="head">Predicted<br>rain</div>
+          <div class="side">Actual<br>no rain</div>
+          <div class="cell tn"><b>13,931</b><span>86% of no-rain days</span></div>
+          <div class="cell fp"><b>2,353</b><span>14% false alarms</span></div>
+          <div class="side">Actual<br>rain</div>
+          <div class="cell fn"><b>1,260</b><span>25% missed</span></div>
+          <div class="cell tp"><b>3,809</b><span>75% caught</span></div>
+        </div>
+        <div class="tiny" style="margin-top:8px">Threshold 0.562 · OOF F1 0.670 · test n = 21,353</div>
+      </div>
+      <div class="figure-wrap" style="padding:0"><img src="assets/roc_pr_slide.svg" alt="ROC and precision-recall curves on the test set"></div>
+    </div>
+    <div class="caption">Local re-run. Colab gives 0.891 / 0.758 at threshold 0.542; the difference is within the bootstrap interval. Majority-class accuracy is 76.3%, so accuracy is not the headline.</div>
+    <div class="foot"><span>Results</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>The ranking is strong. The operating point is a choice: at the F1-optimal threshold we catch about three of four rainy days, but roughly 2,300 days are false alarms.</p>
+      <p>Precision is 0.62, so when the model says rain it is right a bit more than half the time. That is the honest trade-off.</p>
+      <p>The threshold comes from out-of-fold predictions on train plus validation, not from the test set.</p>
+    </aside>
+  </section>
+
+  <!-- 9 · ROBUSTNESS -->
+  <section class="slide" data-section="Robustness" data-title="Bootstrap and stations">
+    <div class="eyebrow">Robustness</div>
+    <h2>Stable overall, uneven by station</h2>
+    <div class="content grid2" style="grid-template-columns:1fr 1fr;gap:32px;margin-top:10px;align-content:center">
+      <div>
+        <table class="ci-table">
+          <thead><tr><th>Test metric</th><th class="num">Point</th><th class="num">95% interval</th></tr></thead>
+          <tbody>
+            <tr><td>ROC-AUC</td><td class="num">0.891</td><td class="num">[0.886, 0.896]</td></tr>
+            <tr><td>PR-AUC</td><td class="num">0.760</td><td class="num">[0.749, 0.771]</td></tr>
+            <tr><td>Recall · rain</td><td class="num">0.751</td><td class="num">[0.739, 0.762]</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:14px"><b>+0.030 AUC vs LogReg</b><br>95% interval [0.027, 0.034]; HistGB wins in 100% of 1,000 paired resamples.</div>
+        <div class="small" style="margin-top:14px;line-height:1.5">
+          <b style="color:var(--ink)">Lowest:</b> Newcastle 0.727 · Norfolk Island 0.791 · Salmon Gums 0.832<br>
+          <b style="color:var(--ink)">Highest:</b> Uluru 0.962 · Pearce RAAF 0.935 · Nuriootpa 0.933
+        </div>
+        <div class="tiny" style="margin-top:10px">No Sunshine sensor vs with sensor: AUC 0.888 vs 0.893; recall 0.735 vs 0.762. About 430 test rows per station — treat the ranking as indicative.</div>
+      </div>
+      <div class="figure-wrap" style="padding:0"><img src="assets/stations_slide.svg" alt="Test ROC-AUC for each station"></div>
+    </div>
+    <div class="caption">Bootstrap resamples test rows with replacement; 1,000 draws. The intervals treat days as independent, so they are slightly optimistic.</div>
+    <div class="foot"><span>Robustness</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>The overall result is stable: the AUC interval is narrow, and HistGB beats LogReg in every paired resample.</p>
+      <p>But the average hides the stations. Newcastle is at 0.727, Uluru at 0.962. Wetter stations are easier; the correlation between station rain rate and recall is 0.63.</p>
+      <p>This is the fairness finding: people in weaker stations get worse forecasts. The intervals are also slightly optimistic because days are not independent.</p>
+    </aside>
+  </section>
+
+  <!-- 10 · CONCLUSION -->
+  <section class="slide" data-section="Conclusion" data-title="Conclusion">
+    <div class="eyebrow">Conclusion</div>
+    <h2>Useful as a ranking tool — not an automatic decision-maker</h2>
+    <div class="content">
+      <div class="cols3" style="flex:1;align-content:center">
+        <div>
+          <h3>What we learned</h3>
+          <ul>
+            <li>Humidity, sunshine, cloud, pressure and today's rain carry the signal.</li>
+            <li>Keeping the heavy fields with missing flags beats dropping them.</li>
+            <li>HistGB: 0.891 test AUC, 0.760 PR-AUC, 0.751 recall.</li>
+            <li>+0.030 AUC over logistic regression, stable across resamples.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What limits it</h3>
+          <ul>
+            <li>One validation window; tuning uncertainty is not measured.</li>
+            <li>The bootstrap treats days as independent.</li>
+            <li>Test ends in 2017; missingness grows over time.</li>
+            <li>Threshold chosen by F1, not by the cost of a miss versus a false alarm.</li>
+            <li>No calibration analysis.</li>
+            <li>Public weather data, but combining it with a user's location would create personal data.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>What's next</h3>
+          <ul>
+            <li>Block bootstrap by week.</li>
+            <li>Date-grouped cross-validation for tuning.</li>
+            <li>Lag and rolling rainfall / pressure features.</li>
+            <li>Radar or satellite data for sensor-less stations.</li>
+            <li>A cost-sensitive threshold with users.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout" style="margin:2px 0 10px;font-size:14px">
+        <b>A missed rainy day and a false alarm cost different users different amounts.</b> The threshold is a policy choice, not a model property.
+      </div>
+      <div class="strip">
+        <div class="big">0.891</div>
+        <div class="txt">test ROC-AUC · 0.760 PR-AUC · 0.751 recall<br>0.73–0.96 across stations — the average is not the whole story.</div>
+      </div>
+    </div>
+    <div class="foot"><span>Conclusion</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>In one sentence: the model is useful for ranking risk, but it is not ready to make automatic decisions for every station.</p>
+      <p>The threshold is a policy choice. A missed rainy day and a false alarm cost different users different amounts.</p>
+      <p>Next steps are about time and fairness: block bootstrap, date-grouped validation, and cost-sensitive thresholds.</p>
+    </aside>
+  </section>
+
+  <!-- 11 · QUESTIONS -->
+  <section class="slide" data-section="Q&amp;A" data-title="Questions">
+    <div class="eyebrow">Q&amp;A</div>
+    <h2 style="font-size:58px;margin-top:12px">Questions</h2>
+    <p class="lead" style="margin-top:18px;max-width:780px">Happy to go deeper on the missing-data mechanism, the validation design, the threshold, or the station-level results.</p>
+    <div class="qa-grid">
+      <div class="qa-topic"><b>Missingness &amp; imputation</b><span>Structural gaps, flags, and the location-median choice.</span></div>
+      <div class="qa-topic"><b>Time split &amp; validation</b><span>Why the test set is genuinely in the future.</span></div>
+      <div class="qa-topic"><b>Threshold &amp; cost</b><span>F1 versus the real cost of a miss and a false alarm.</span></div>
+      <div class="qa-topic"><b>Station fairness</b><span>Why Newcastle and Uluru do not get the same model.</span></div>
+    </div>
+    <div class="content" style="justify-content:flex-end">
+      <div class="grid2" style="gap:40px;align-items:end">
+        <div>
+          <div class="small" style="margin-bottom:6px"><b style="color:var(--ink)">Notebook</b></div>
+          <div class="small links"><a href="https://colab.research.google.com/drive/1-E5zuIlMjxVqmRvJmOUqcjVo1_vbGdvR?usp=sharing" target="_blank" rel="noopener">Colab notebook</a></div>
+          <div class="small" style="margin-top:6px">Local: <span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">notebook/data_analysis_2.ipynb</span></div>
+        </div>
+        <div>
+          <div class="small" style="margin-bottom:6px"><b style="color:var(--ink)">Data</b></div>
+          <div class="small">Kaggle — Rain in Australia<br>Australian Bureau of Meteorology</div>
+        </div>
+      </div>
+      <div class="small" style="margin-top:24px;color:var(--muted)">Thank you.</div>
+    </div>
+    <div class="foot"><span>Q&amp;A</span><span class="pg"></span></div>
+    <aside class="notes">
+      <p>Appendix slides cover the dataset, the full correlation matrix, the full missingness heatmap, the tuning grids, the per-station table, the Colab/local comparison, method definitions, and reproducibility.</p>
+    </aside>
+  </section>
+
+  <!-- 12 · BACKUP DATASET -->
+  <section class="slide" data-section="Appendix" data-title="Dataset dictionary">
+    <div class="eyebrow">Appendix · Data</div>
+    <h2 style="font-size:31px">Dataset dictionary</h2>
+    <div class="content two-tables" style="margin-top:12px">
+      <table class="table">
+        <thead><tr><th>Feature</th><th>Type / unit</th></tr></thead>
+        <tbody>
+          <tr><td>Date</td><td>Date, 2007–2017</td></tr>
+          <tr><td>Location</td><td>49 stations</td></tr>
+          <tr><td>MinTemp, MaxTemp</td><td>°C</td></tr>
+          <tr><td>Rainfall</td><td>mm today</td></tr>
+          <tr><td>Evaporation</td><td>mm / 24 h</td></tr>
+          <tr><td>Sunshine</td><td>hours</td></tr>
+          <tr><td>WindGustDir</td><td>16 directions</td></tr>
+          <tr><td>WindGustSpeed</td><td>km/h</td></tr>
+          <tr><td>WindDir9am, 3pm</td><td>16 directions</td></tr>
+          <tr><td>WindSpeed9am, 3pm</td><td>km/h</td></tr>
+        </tbody>
+      </table>
+      <table class="table">
+        <thead><tr><th>Feature</th><th>Type / unit</th></tr></thead>
+        <tbody>
+          <tr><td>Humidity9am, 3pm</td><td>percent</td></tr>
+          <tr><td>Pressure9am, 3pm</td><td>hPa</td></tr>
+          <tr><td>Cloud9am, 3pm</td><td>oktas, 0–9</td></tr>
+          <tr><td>Temp9am, 3pm</td><td>°C</td></tr>
+          <tr><td>RainToday</td><td>Yes/No · &gt;1 mm today</td></tr>
+          <tr><td><b>RainTomorrow</b></td><td><b>Yes/No · target</b></td></tr>
+          <tr><td colspan="2" style="color:var(--muted);font-size:10px;padding-top:8px">Source: Kaggle “Rain in Australia” (weatherAUS.csv), originally Bureau of Meteorology.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>Raw file: 145,460 rows × 23 columns. Target = rain tomorrow above 1 mm.</p></aside>
+  </section>
+
+  <!-- 13 · BACKUP CORRELATION MATRIX -->
+  <section class="slide" data-section="Appendix" data-title="Full correlation matrix">
+    <div class="eyebrow">Appendix · EDA</div>
+    <h2 style="font-size:31px">Full pairwise correlation matrix</h2>
+    <div class="figure-wrap"><img src="assets/corr_matrix.svg" alt="Full 18 by 18 correlation matrix of numeric features"></div>
+    <div class="caption">Training data; lower triangle shown because the matrix is symmetric.</div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>Temperature and pressure pairs are nearly collinear; humidity and cloud also move together. This is why a linear model needs regularisation and a tree model has an advantage.</p></aside>
+  </section>
+
+  <!-- 14 · BACKUP MISSING HEATMAP -->
+  <section class="slide" data-section="Appendix" data-title="Full missingness heatmap">
+    <div class="eyebrow">Appendix · Missing data</div>
+    <h2 style="font-size:31px">Missing share by station</h2>
+    <div class="figure-wrap"><img src="assets/missing_heatmap.svg" alt="Missing share for every station and key field"></div>
+    <div class="caption">Training data. A value of 1.0 means the station never records that field.</div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>The block structure is the point: entire stations are missing entire fields. That is why location medians and missing flags are useful.</p></aside>
+  </section>
+
+  <!-- 15 · BACKUP TUNING GRIDS -->
+  <section class="slide" data-section="Appendix" data-title="Tuning grids">
+    <div class="eyebrow">Appendix · Validation</div>
+    <h2 style="font-size:31px">Tuning grids</h2>
+    <div class="content two-tables" style="margin-top:14px">
+      <div>
+        <h3 style="font-size:14px">Logistic regression · 16 fits</h3>
+        <table class="table">
+          <tbody>
+            <tr><td>C</td><td>0.01 · 0.1 · 1 · 10</td></tr>
+            <tr><td>Imputation</td><td>location median · global median · drop heavy</td></tr>
+            <tr><td>Missing flags</td><td>yes when heavy columns are kept</td></tr>
+            <tr><td>Best</td><td>C = 0.1, location median, keep heavy</td></tr>
+            <tr class="hl"><td>Validation</td><td>0.8686 ROC-AUC · 0.6762 PR-AUC</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h3 style="font-size:14px">HistGradientBoosting · 24 fits</h3>
+        <table class="table">
+          <tbody>
+            <tr><td>Learning rate</td><td>0.02 · 0.05</td></tr>
+            <tr><td>Iterations</td><td>300 · 600</td></tr>
+            <tr><td>Leaves</td><td>63 · 127 · 255</td></tr>
+            <tr><td>L2</td><td>1 · 10</td></tr>
+            <tr><td>Best grid point</td><td>0.8945 ROC-AUC</td></tr>
+            <tr class="hl"><td>Selected</td><td>0.05 · 300 · 63 · L2 10 → 0.8941</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:auto">
+      <b>Why these ranges:</b> <span class="mono">C</span> spans strong to weak regularisation; HistGB spans shallow to deep trees. <span class="mono">min_samples_leaf</span> was fixed at 50 to keep the grid at 24 fits.
+    </div>
+    <div class="caption">Rows are validation scores. The test set was not used for any choice in this table.</div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>We selected the simplest HistGB within 0.001 of the best, not the top grid point. That is why the selected score is 0.8941 rather than 0.8945.</p></aside>
+  </section>
+
+  <!-- 16 · BACKUP PER STATION -->
+  <section class="slide" data-section="Appendix" data-title="Per-station extremes">
+    <div class="eyebrow">Appendix · Robustness</div>
+    <h2 style="font-size:31px">Per-station extremes</h2>
+    <div class="content">
+      <table class="table" style="font-size:11.5px">
+        <thead><tr><th>Station</th><th class="num">Test rows</th><th class="num">Rain rate</th><th class="num">ROC-AUC</th><th class="num">Recall</th><th>Sunshine sensor</th></tr></thead>
+        <tbody>
+          <tr><td>Newcastle</td><td class="num">430</td><td class="num">24.7%</td><td class="num">0.727</td><td class="num">0.519</td><td>No</td></tr>
+          <tr><td>Norfolk Island</td><td class="num">401</td><td class="num">33.9%</td><td class="num">0.791</td><td class="num">0.691</td><td>No</td></tr>
+          <tr><td>Salmon Gums</td><td class="num">441</td><td class="num">16.3%</td><td class="num">0.832</td><td class="num">0.556</td><td>No</td></tr>
+          <tr><td>Gold Coast</td><td class="num">425</td><td class="num">22.6%</td><td class="num">0.832</td><td class="num">0.698</td><td>No</td></tr>
+          <tr><td>Albany</td><td class="num">430</td><td class="num">34.0%</td><td class="num">0.838</td><td class="num">0.795</td><td>Yes</td></tr>
+          <tr><td style="color:var(--muted)">⋯</td><td class="num" style="color:var(--muted)">⋯</td><td class="num" style="color:var(--muted)">⋯</td><td class="num" style="color:var(--muted)">⋯</td><td class="num" style="color:var(--muted)">⋯</td><td style="color:var(--muted)">⋯</td></tr>
+          <tr><td>Katherine</td><td class="num">433</td><td class="num">18.2%</td><td class="num">0.932</td><td class="num">0.709</td><td>No</td></tr>
+          <tr><td>Darwin</td><td class="num">443</td><td class="num">27.8%</td><td class="num">0.933</td><td class="num">0.854</td><td>Yes</td></tr>
+          <tr><td>Nuriootpa</td><td class="num">441</td><td class="num">25.2%</td><td class="num">0.933</td><td class="num">0.775</td><td>Yes</td></tr>
+          <tr><td>Pearce RAAF</td><td class="num">436</td><td class="num">22.0%</td><td class="num">0.935</td><td class="num">0.823</td><td>Yes</td></tr>
+          <tr><td>Uluru</td><td class="num">440</td><td class="num">10.7%</td><td class="num">0.962</td><td class="num">0.702</td><td>No</td></tr>
+        </tbody>
+      </table>
+      <div class="caption">Five lowest and five highest stations by test ROC-AUC. About 430 test rows per station; the ranking is indicative and noisy.</div>
+    </div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>The extremes are the story: drier stations are not uniformly harder, but stations with fewer sensors and lower rain rates tend to have lower recall.</p></aside>
+  </section>
+
+  <!-- 17 · BACKUP COLAB VS LOCAL -->
+  <section class="slide" data-section="Appendix" data-title="Colab vs local">
+    <div class="eyebrow">Appendix · Reproducibility</div>
+    <h2 style="font-size:31px">Colab run vs local re-run</h2>
+    <div class="content grid2" style="grid-template-columns:1.2fr .8fr;gap:36px;margin-top:10px">
+      <table class="table">
+        <thead><tr><th>Metric</th><th class="num">Colab</th><th class="num">Local</th></tr></thead>
+        <tbody>
+          <tr><td>ROC-AUC</td><td class="num">0.8907</td><td class="num">0.8913</td></tr>
+          <tr><td>PR-AUC</td><td class="num">0.7584</td><td class="num">0.7598</td></tr>
+          <tr><td>Threshold</td><td class="num">0.542</td><td class="num">0.562</td></tr>
+          <tr><td>Precision · rain</td><td class="num">0.61</td><td class="num">0.618</td></tr>
+          <tr><td>Recall · rain</td><td class="num">0.77</td><td class="num">0.751</td></tr>
+          <tr><td>F1 · rain</td><td class="num">0.68</td><td class="num">0.678</td></tr>
+          <tr><td>AUC difference vs LogReg</td><td class="num">0.0297</td><td class="num">0.0303</td></tr>
+        </tbody>
+      </table>
+      <div>
+        <div class="callout"><b>Why they differ.</b> The same code ran under different library versions on a different machine. The threshold moves a little, so precision and recall move with it.</div>
+        <div class="small" style="margin-top:12px">The local values sit inside the local bootstrap interval. This deck uses the local run consistently; the report reports both.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:auto">
+      <b>What this means:</b> the ranking is stable; the operating point is not. A threshold change moves precision and recall without changing AUC.
+    </div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>The AUC difference is under 0.001. The threshold difference (0.542 vs 0.562) is what moves precision and recall; it is a decision boundary, not a change in ranking ability.</p></aside>
+  </section>
+
+  <!-- 18 · BACKUP METHOD NOTES -->
+  <section class="slide" data-section="Appendix" data-title="Method notes">
+    <div class="eyebrow">Appendix · Method</div>
+    <h2 style="font-size:31px">Threshold and metric definitions</h2>
+    <div class="content grid2" style="grid-template-columns:1.05fr .95fr;gap:34px;margin-top:8px">
+      <div class="figure-wrap" style="padding:0"><img src="assets/threshold.svg" alt="Out-of-fold F1 against the decision threshold"></div>
+      <div>
+        <table class="table" style="font-size:12px">
+          <tbody>
+            <tr><td><b>ROC-AUC</b></td><td>Probability that a random rainy day ranks above a random dry day. Threshold-free.</td></tr>
+            <tr><td><b>PR-AUC</b></td><td>Area under precision–recall; more sensitive to the 22% positive class.</td></tr>
+            <tr><td><b>Bootstrap</b></td><td>Resample the test rows with replacement, 1,000 times; report the 2.5–97.5 percentile interval.</td></tr>
+            <tr><td><b>Threshold</b></td><td>Maximise F1 on out-of-fold predictions from 5 expanding-window <span class="mono">TimeSeriesSplit</span> folds.</td></tr>
+            <tr><td><b>Paired bootstrap</b></td><td>Score both models on the same resampled rows so the difference is comparable.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="caption">The threshold is a decision, not a property of the model. A cost-sensitive choice would move it.</div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>If asked why 0.562: it maximises F1 on out-of-fold predictions, not on the test set. It is not a cost-optimal threshold.</p></aside>
+  </section>
+
+  <!-- 19 · BACKUP REPRODUCIBILITY -->
+  <section class="slide" data-section="Appendix" data-title="Reproducibility">
+    <div class="eyebrow">Appendix · Reproducibility</div>
+    <h2 style="font-size:31px">Reproducibility</h2>
+    <div class="content grid2" style="grid-template-columns:1.1fr .9fr;gap:36px;margin-top:12px">
+      <div>
+        <table class="table" style="font-size:12.5px">
+          <tbody>
+            <tr><td><b>Data</b></td><td>Kaggle “Rain in Australia” · weatherAUS.csv · 145,460 × 23</td></tr>
+            <tr><td><b>Notebook</b></td><td><span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">notebook/data_analysis_2.ipynb</span></td></tr>
+            <tr><td><b>Environment</b></td><td>Python 3.12.3 · scikit-learn 1.9.1 · pandas 3.1.1 · NumPy 2.5.5</td></tr>
+            <tr><td><b>Seeds</b></td><td>HistGB 42 · bootstrap 605</td></tr>
+            <tr><td><b>Split</b></td><td>Chronological 70 / 15 / 15 by date; whole days stay together</td></tr>
+          </tbody>
+        </table>
+        <div class="callout" style="margin-top:14px"><b>Run</b><br><span style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px">uv sync<br>uv run jupyter lab</span></div>
+      </div>
+      <div>
+        <div class="small" style="margin-bottom:6px"><b style="color:var(--ink)">Colab</b></div>
+        <div class="small links" style="margin-bottom:16px"><a href="https://colab.research.google.com/drive/1-E5zuIlMjxVqmRvJmOUqcjVo1_vbGdvR?usp=sharing" target="_blank" rel="noopener">Open the notebook</a></div>
+        <div class="small" style="margin-bottom:6px"><b style="color:var(--ink)">Figures</b></div>
+        <div class="small">SVG assets are generated from the same pipeline; the deck uses the local run consistently.</div>
+        <div class="small" style="margin-top:16px;color:var(--muted)">All metrics in this deck are rounded from <span class="mono">metrics.json</span>.</div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:auto">
+      <b>Source of truth:</b> the notebook. Every figure and metric in this deck is generated from the same cleaning, split and modeling code.
+    </div>
+    <div class="foot"><span>Appendix</span><span class="pg"></span></div>
+    <aside class="notes"><p>The notebook is the source of truth. Every figure in this deck is regenerated from the same cleaning and modeling code.</p></aside>
+  </section>
+
+</div>
+
+<div id="notes" aria-hidden="true">
+  <div class="nh"><b>Speaker notes</b><span id="notes-title"></span></div>
+  <div class="nb" id="notes-body"></div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const stage = document.getElementById('stage');
+  const progress = document.getElementById('progress');
+  const notesBody = document.getElementById('notes-body');
+  const notesTitle = document.getElementById('notes-title');
+  let cur = 0;
+
+  function fit(){
+    const s = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+    stage.style.transform = `translate(-50%, -50%) scale(${s})`;
+  }
+
+  function show(n, push = true){
+    cur = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, i) => s.classList.toggle('active', i === cur));
+    progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+    const slide = slides[cur];
+    notesTitle.textContent = slide.dataset.title || '';
+    const notes = slide.querySelector('.notes');
+    notesBody.innerHTML = notes ? notes.innerHTML : '';
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  function toggleFullscreen(){
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.();
+    } else {
+      document.exitFullscreen?.();
+    }
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.target.matches('input, textarea, select')) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown' || k === ' ') { e.preventDefault(); show(cur + 1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') { e.preventDefault(); show(0); }
+    else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
+    else if (k.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); }
+    else if (k.toLowerCase() === 'n') { e.preventDefault(); document.body.classList.toggle('notes-open'); }
+    else if (k === 'Escape') { document.body.classList.remove('notes-open'); }
+  });
+
+  window.addEventListener('resize', fit);
+  window.addEventListener('hashchange', () => {
+    const n = parseInt(location.hash.replace('#', ''), 10);
+    if (!Number.isNaN(n)) show(n - 1, false);
+  });
+
+  const start = parseInt(location.hash.replace('#', ''), 10);
+  show(Number.isNaN(start) ? 0 : start - 1, false);
+  window.show = show;
+  fit();
+</script>
+</body>
+</html>
