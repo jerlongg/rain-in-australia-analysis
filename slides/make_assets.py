@@ -16,6 +16,7 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import seaborn as sns
 from matplotlib.patches import FancyBboxPatch
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
@@ -262,6 +263,35 @@ panel(ax, "b")
 fig.tight_layout(w_pad=2.2)
 save(fig, "missing_over_time.svg")
 
+# Cleaned-data missingness + class balance (notebook cleaning panel)
+fig, axes = plt.subplots(1, 2, figsize=(14, 4.8), gridspec_kw={"width_ratios": [1.45, 1]})
+miss_all = df.isna().mean().sort_values(ascending=False).head(12).sort_values()
+ax = axes[0]
+bars = ax.barh(miss_all.index, miss_all.values, color=BLUE, height=0.66)
+ax.set_xlim(0, 0.56)
+pct(ax)
+ax.set_xlabel("Share missing")
+ax.set_title("Most incomplete fields (cleaned data)", loc="left")
+for b, v in zip(bars, miss_all.values):
+    ax.text(v + 0.008, b.get_y() + b.get_height() / 2, f"{v:.0%}",
+            va="center", fontsize=9, color=MUTED)
+clean_axes(ax)
+panel(ax, "a")
+ax = axes[1]
+bal = df[target].value_counts(normalize=True).sort_index()
+labels = ["No rain", "Rain"]
+bars = ax.bar(labels, [bal.get(0, 0), bal.get(1, 0)], color=[NO, BLUE], width=0.55)
+for b, v in zip(bars, [bal.get(0, 0), bal.get(1, 0)]):
+    ax.text(b.get_x() + b.get_width() / 2, v + 0.012, f"{v:.1%}", ha="center", fontsize=11, color=INK)
+ax.set_ylim(0, 0.9)
+pct(ax, "y")
+ax.set_ylabel("Share of usable rows")
+ax.set_title("Target class balance", loc="left")
+clean_axes(ax, "y")
+panel(ax, "b")
+fig.tight_layout(w_pad=2.2)
+save(fig, "missing_cleaning.svg")
+
 # ---------------------------------------------------------------------------
 # Distributions
 # ---------------------------------------------------------------------------
@@ -306,6 +336,35 @@ clean_axes(ax, "y")
 panel(ax, "d")
 fig.tight_layout(h_pad=2.2, w_pad=2.0)
 save(fig, "distributions.svg")
+
+# Full 4x4 numeric distributions (notebook cell 19), larger type
+with plt.rc_context({"font.size": 14, "axes.titlesize": 16, "axes.labelsize": 11.5,
+                     "xtick.labelsize": 10, "ytick.labelsize": 10, "legend.fontsize": 9.5}):
+    fig, axes = plt.subplots(4, 4, figsize=(18, 14))
+    for k, (ax, col) in enumerate(zip(axes.ravel(), eda_num)):
+        show_leg = (k == 0)
+        if col in {"Cloud9am", "Cloud3pm"}:
+            sns.histplot(data=plot_df, x=col, hue=target, hue_order=["No rain", "Rain"],
+                         discrete=True, stat="density", common_norm=False, multiple="dodge",
+                         shrink=0.8, palette={"No rain": NO, "Rain": BLUE}, legend=show_leg, ax=ax)
+        elif col == "Rainfall":
+            sns.kdeplot(data=plot_df.assign(Rainfall=np.log1p(plot_df["Rainfall"])), x="Rainfall",
+                        hue=target, hue_order=["No rain", "Rain"], palette={"No rain": NO, "Rain": BLUE},
+                        common_norm=False, fill=True, alpha=0.18, linewidth=1.3, legend=show_leg,
+                        ax=ax, warn_singular=False)
+            ax.set_title("log1p(Rainfall)")
+            ax.set_xlabel("")
+            continue
+        else:
+            sns.kdeplot(data=plot_df, x=col, hue=target, hue_order=["No rain", "Rain"],
+                        palette={"No rain": NO, "Rain": BLUE}, common_norm=False,
+                        fill=True, alpha=0.18, linewidth=1.3, legend=show_leg, ax=ax, warn_singular=False)
+        ax.set_title(col)
+        ax.set_xlabel("")
+        ax.set_yticks([])
+        ax.tick_params(axis="y", length=0)
+    fig.tight_layout(h_pad=1.4, w_pad=1.2)
+    save(fig, "numeric_all.svg")
 
 # ---------------------------------------------------------------------------
 # Categorical patterns
@@ -353,6 +412,98 @@ ax.set_title("Season", loc="left")
 clean_axes(ax, "y")
 panel(ax, "c")
 save(fig, "categorical.svg")
+
+# Full station panel (notebook cell 21, first figure)
+def rate_table(col):
+    g = train.groupby(col)[target].agg(rate="mean", n="size")
+    g["lo"], g["hi"] = wilson_ci(g["rate"], g["n"])
+    return g
+
+def wilson_ci(p, n, z=1.96):
+    p = np.asarray(p, float)
+    n = np.asarray(n, float)
+    den = 1 + z**2 / n
+    c = (p + z**2 / (2 * n)) / den
+    h = z * np.sqrt(p * (1 - p) / n + z**2 / (4 * n**2)) / den
+    return c - h, c + h
+
+loc = rate_table("Location").sort_values("rate")
+fig, ax = plt.subplots(figsize=(7.5, 11.5))
+yy = np.arange(len(loc))
+ax.barh(yy, loc["rate"], xerr=[loc["rate"] - loc["lo"], loc["hi"] - loc["rate"]],
+        color=BLUE, ecolor="#94A3B8", capsize=2, height=0.7)
+ax.set_yticks(yy, loc.index, fontsize=7)
+ax.axvline(base, color=AMBER, ls="--", lw=1.2, label=f"overall {base:.1%}")
+pct(ax)
+ax.set_xlabel("P(rain tomorrow)")
+ax.set_title("Rain rate by station (train, 95% Wilson CI)", loc="left")
+ax.legend(loc="lower right", fontsize=8)
+clean_axes(ax)
+fig.tight_layout()
+save(fig, "categorical_location.svg")
+
+# Side-by-side version for the slide: all 49 stations visible
+loc_sorted = loc.reset_index()
+half = (len(loc_sorted) + 1) // 2
+fig, axes = plt.subplots(1, 2, figsize=(15, 8.5), sharex=True)
+for ax, part, label in [(axes[0], loc_sorted.iloc[:half], "Stations 1–25"),
+                        (axes[1], loc_sorted.iloc[half:], "Stations 26–49")]:
+    yy = np.arange(len(part))
+    ax.barh(yy, part["rate"],
+            xerr=[part["rate"] - part["lo"], part["hi"] - part["rate"]],
+            color=BLUE, ecolor="#94A3B8", capsize=2, height=0.72)
+    ax.set_yticks(yy, part["Location"], fontsize=8)
+    ax.axvline(base, color=AMBER, ls="--", lw=1.2)
+    ax.set_xlim(0, 0.42)
+    pct(ax)
+    ax.set_xlabel("P(rain tomorrow)")
+    ax.set_title(label, loc="left")
+    clean_axes(ax)
+fig.suptitle("Rain rate by station (train, 95% Wilson CI)", x=0.01, ha="left", fontsize=13)
+fig.tight_layout()
+save(fig, "categorical_location_split.svg")
+
+# Full season / wind / RainToday grid (notebook cell 21, second figure)
+fig, axes = plt.subplots(2, 3, figsize=(16, 9))
+for ax, col in zip(axes.ravel(), ["Month", "WindGustDir", "WindDir9am", "WindDir3pm", "RainToday"]):
+    t = rate_table(col)
+    if col in ("Month", "RainToday"):
+        t = t.sort_index()
+        if col == "RainToday":
+            t.index = ["No rain" if v == 0 else "Rain" for v in t.index]
+        ax.bar(t.index, t["rate"], yerr=[t["rate"] - t["lo"], t["hi"] - t["rate"]],
+               color=BLUE, ecolor="#94A3B8", capsize=2)
+        if col == "Month":
+            ax.set_xticks(range(1, 13))
+        ax.set_ylabel("P(rain tomorrow)")
+        pct(ax, "y")
+        ax.axhline(base, color=AMBER, ls="--", lw=1.1)
+        if col == "RainToday":
+            for x, (rate, n) in enumerate(zip(t["rate"], t["n"])):
+                ax.text(x, rate + 0.015, f"{rate:.1%}\nn={n:,}", ha="center", va="bottom", fontsize=9)
+            ax.set_ylim(0, max(t["rate"]) * 1.35)
+    else:
+        t = t.sort_values("rate")
+        yy = np.arange(len(t))
+        ax.barh(yy, t["rate"], xerr=[t["rate"] - t["lo"], t["hi"] - t["rate"]],
+                color=BLUE, ecolor="#94A3B8", capsize=2)
+        ax.set_yticks(yy, t.index, fontsize=8)
+        ax.set_xlabel("P(rain tomorrow)")
+        pct(ax)
+        ax.axvline(base, color=AMBER, ls="--", lw=1.1)
+    ax.set_title(f"Rain rate by {col}", loc="left")
+    clean_axes(ax, "y" if col in ("Month", "RainToday") else "x")
+ax = axes.ravel()[-1]
+ax.axis("off")
+ax.text(0.0, 1.0,
+        "Bars: share of days followed by rain\n"
+        "Whiskers: 95% Wilson interval\n"
+        f"Red line: overall {base:.1%}\n\n"
+        "Month: 12 months\nWind: 16 compass points\nRainToday: 0 / 1",
+        transform=ax.transAxes, va="top", ha="left", fontsize=11, color=SLATE)
+fig.suptitle("Rain rate by season, wind direction, and RainToday (train)", x=0.01, ha="left", fontsize=13)
+fig.tight_layout()
+save(fig, "categorical_grid.svg")
 
 # ---------------------------------------------------------------------------
 # Type-aware association
@@ -428,6 +579,30 @@ for ax, col in zip(axes.ravel(), ["Sunshine", "Humidity3pm", "Rainfall", "Temp9a
 fig.tight_layout(h_pad=2.0, w_pad=2.2)
 save(fig, "binned.svg")
 
+# Full 3x3 decile curves (notebook cell 25)
+binned_features = ["Sunshine", "Humidity3pm", "Cloud3pm", "Cloud9am", "Rainfall",
+                   "Pressure9am", "Temp3pm", "MinTemp", "WindGustSpeed"]
+with plt.rc_context({"font.size": 13, "axes.titlesize": 14, "axes.labelsize": 11,
+                     "xtick.labelsize": 10, "ytick.labelsize": 10}):
+    fig, axes = plt.subplots(3, 3, figsize=(16, 12))
+    for ax, col in zip(axes.ravel(), binned_features):
+        g = binned(col)
+        rho = spearmanr(np.arange(len(g)), g["rate"]).statistic
+        ax.errorbar(g["x"], g["rate"], yerr=np.vstack([g["rate"] - g["lo"], g["hi"] - g["rate"]]),
+                    fmt="o-", color=BLUE, ecolor="#94A3B8", capsize=2, lw=1.5, ms=4)
+        ax.axhline(base, color=AMBER, ls="--", lw=1.0)
+        ax.set_title(f"{col}\nbin ρ {rho:+.2f}", loc="left", fontsize=11)
+        ax.set_ylabel("P(rain tomorrow)")
+        ax.set_xlabel(col)
+        pct(ax, "y")
+        if col == "Rainfall":
+            ax.set_xscale("symlog", linthresh=0.1)
+            ax.set_xlim(left=0)
+        clean_axes(ax, "y")
+    fig.suptitle("Rain rate by decile of each feature (train, 95% Wilson CI)", x=0.01, ha="left", fontsize=13)
+    fig.tight_layout()
+    save(fig, "binned_all.svg")
+
 # ---------------------------------------------------------------------------
 # Correlation matrices
 # ---------------------------------------------------------------------------
@@ -475,6 +650,22 @@ ax.tick_params(axis="x", rotation=45, labelsize=7.2)
 ax.tick_params(axis="y", labelsize=6.2)
 fig.tight_layout()
 save(fig, "missing_heatmap.svg")
+
+# Side-by-side heatmap: all 49 stations visible
+fig, axes = plt.subplots(1, 2, figsize=(16, 8.5))
+for ax, part, label in [(axes[0], miss_loc.iloc[:25], "Stations 1–25"),
+                        (axes[1], miss_loc.iloc[25:], "Stations 26–49")]:
+    sns.heatmap(part, ax=ax, cmap="Blues", vmin=0, vmax=1, linewidths=0.3,
+                linecolor="white", cbar=(ax is axes[1]),
+                cbar_kws={"label": "Share missing", "shrink": 0.6})
+    ax.set_title(label, loc="left")
+    ax.set_xlabel("")
+    ax.set_ylabel("")
+    ax.tick_params(axis="x", rotation=45, labelsize=7.5)
+    ax.tick_params(axis="y", labelsize=7.5)
+fig.suptitle("Missing share by station (train)", x=0.01, ha="left", fontsize=13)
+fig.tight_layout()
+save(fig, "missing_heatmap_split.svg")
 
 # ---------------------------------------------------------------------------
 # Threshold curve (recompute OOF)
@@ -652,6 +843,40 @@ for name in ["Newcastle", "Uluru", "Cairns"]:
                     xytext=(4, 6), textcoords="offset points", fontsize=7.5, color=SLATE)
 fig.tight_layout()
 save(fig, "stations.svg")
+
+# Full 49-station AUC bars (notebook cell 49)
+per_sorted = per_loc.sort_values("auc")
+fig, ax = plt.subplots(figsize=(7.5, 11))
+colors = [AMBER if flag else BLUE for flag in per_sorted["no_sun"]]
+ax.barh(np.arange(len(per_sorted)), per_sorted["auc"], color=colors, height=0.72)
+ax.set_yticks(np.arange(len(per_sorted)), per_sorted["Location"], fontsize=6.5)
+ax.axvline(roc_auc_score(y, p), color="#334155", ls="--", lw=1.2,
+           label=f"overall {roc_auc_score(y, p):.3f}")
+ax.set_xlim(0.65, 1.0)
+ax.set_xlabel("Test ROC-AUC")
+ax.set_title("Test ROC-AUC by station (49 stations)", loc="left")
+ax.legend(loc="lower right", fontsize=8)
+clean_axes(ax)
+fig.tight_layout()
+save(fig, "station_bars.svg")
+
+# Side-by-side station bars: all 49 visible
+ps = per_sorted.reset_index(drop=True)
+half = (len(ps) + 1) // 2
+fig, axes = plt.subplots(1, 2, figsize=(15, 8.5), sharex=True)
+for ax, part, label in [(axes[0], ps.iloc[:half], "Stations 1–25"),
+                        (axes[1], ps.iloc[half:], "Stations 26–49")]:
+    colors = [AMBER if flag else BLUE for flag in part["no_sun"]]
+    ax.barh(np.arange(len(part)), part["auc"], color=colors, height=0.72)
+    ax.set_yticks(np.arange(len(part)), part["Location"], fontsize=7.5)
+    ax.axvline(roc_auc_score(y, p), color="#334155", ls="--", lw=1.1)
+    ax.set_xlim(0.65, 1.0)
+    ax.set_xlabel("Test ROC-AUC")
+    ax.set_title(label, loc="left")
+    clean_axes(ax)
+fig.suptitle("Test ROC-AUC by station (49 stations)", x=0.01, ha="left", fontsize=13)
+fig.tight_layout()
+save(fig, "station_bars_split.svg")
 
 # ---------------------------------------------------------------------------
 # Metrics

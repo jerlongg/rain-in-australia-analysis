@@ -19,7 +19,7 @@
     --amber:#B45309;
     --amber-soft:#FFFBEB;
     --white:#FFFFFF;
-    --total:"32";
+    --total:"35";
   }
   *{box-sizing:border-box}
   html,body{height:100%;margin:0;background:#0B1220;overflow:hidden}
@@ -73,13 +73,13 @@
   .cover-stat small{display:block;margin-top:5px;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
 
   /* ---------- typography ---------- */
-  h2{margin:5px 0 0;font-size:33px;line-height:1.12;letter-spacing:-.03em;font-weight:700;max-width:1100px}
+  h2{margin:5px 0 0;font-size:38px;line-height:1.12;letter-spacing:-.03em;font-weight:700;max-width:1100px}
   h3{font-size:15px;line-height:1.25;margin:0 0 6px;letter-spacing:-.01em}
   p{margin:0}
-  .sub{margin-top:7px;font-size:15.5px;line-height:1.45;color:var(--slate);max-width:1000px}
-  .lead{font-size:17px;line-height:1.45;color:var(--slate)}
-  .small{font-size:12px;line-height:1.45;color:var(--muted)}
-  .tiny{font-size:10.5px;line-height:1.4;color:var(--muted)}
+  .sub{margin-top:8px;font-size:17.5px;line-height:1.45;color:var(--slate);max-width:1000px}
+  .lead{font-size:18.5px;line-height:1.45;color:var(--slate)}
+  .small{font-size:13px;line-height:1.45;color:var(--muted)}
+  .tiny{font-size:11.5px;line-height:1.4;color:var(--muted)}
   .accent{color:var(--blue)}
   .amber{color:var(--amber)}
   .content{flex:1;min-height:0;display:flex;flex-direction:column;margin-top:16px}
@@ -94,7 +94,7 @@
   .notes{display:none}
 
   /* ---------- layout ---------- */
-  .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 0}
+  .fig{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px;background:var(--white);border:1px solid var(--line);border-radius:12px}
   .fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
   .split{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;flex:1;min-height:0;align-items:stretch}
   .split-even{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;min-height:0;align-items:stretch}
@@ -103,24 +103,24 @@
   .cards.two{grid-template-columns:repeat(2,1fr)}
   .card{border:1px solid var(--line);border-radius:11px;padding:14px 16px;background:var(--white)}
   .card h3{font-size:14.5px}
-  .card p{font-size:12.5px;line-height:1.45;color:var(--slate)}
+  .card p{font-size:14px;line-height:1.45;color:var(--slate)}
   .card .kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
-  .note{border-left:2px solid var(--blue);padding-left:12px;font-size:13px;line-height:1.45;color:var(--slate)}
+  .note{border-left:2px solid var(--blue);padding-left:13px;font-size:14.5px;line-height:1.45;color:var(--slate)}
   .note.amber{border-color:var(--amber)}
 
   /* ---------- metrics ---------- */
   .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:start}
   .metrics.two{grid-template-columns:repeat(2,1fr)}
   .metric{border:1px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--white)}
-  .metric b{display:block;font-family:Georgia,serif;font-size:27px;font-weight:400;line-height:1}
-  .metric small{display:block;margin-top:5px;font-size:8.8px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .metric b{display:block;font-family:Georgia,serif;font-size:32px;font-weight:400;line-height:1}
+  .metric small{display:block;margin-top:6px;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
   .metric.hl{border-color:var(--blue-mid);background:var(--blue-soft)}
 
   /* ---------- tables ---------- */
-  .tbl{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
-  .tbl th{font-size:8.8px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
+  .tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+  .tbl th{font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);
     text-align:left;border-bottom:1px solid var(--line);padding:5px 7px;font-weight:600}
-  .tbl td{padding:5px 7px;border-bottom:1px solid var(--line);vertical-align:top}
+  .tbl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
   .tbl tr.hl td{background:var(--blue-soft)}
   .tbl td.num,.tbl th.num{text-align:right}
   .tbl.compact td,.tbl.compact th{padding:4px 6px}
@@ -134,15 +134,15 @@
   .toc-part:hover .toc-title{color:var(--blue)}
   .toc-top{display:grid;grid-template-columns:22px 1fr auto;align-items:baseline;gap:10px}
   .toc-num{font-family:Georgia,serif;font-size:13px;color:var(--blue)}
-  .toc-title{font-size:19px;font-weight:650;letter-spacing:-.02em}
+  .toc-title{font-size:22px;font-weight:650;letter-spacing:-.02em}
   .toc-range{font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
-  .toc-desc{margin-top:5px;padding-left:32px;font-size:11.5px;line-height:1.4;color:var(--muted)}
+  .toc-desc{margin-top:6px;padding-left:32px;font-size:13px;line-height:1.4;color:var(--muted)}
 
   /* ---------- pipeline ---------- */
   .pipe{display:flex;align-items:stretch;gap:8px;margin-top:4px}
   .pipe-step{flex:1;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:var(--white)}
-  .pipe-step b{display:block;font-size:11px;letter-spacing:.02em}
-  .pipe-step span{display:block;margin-top:4px;font-size:9.5px;line-height:1.35;color:var(--muted)}
+  .pipe-step b{display:block;font-size:12px;letter-spacing:.02em}
+  .pipe-step span{display:block;margin-top:4px;font-size:10.5px;line-height:1.35;color:var(--muted)}
   .pipe-arrow{display:flex;align-items:center;color:#94A3B8;font-size:16px}
   .branch{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
   .branch .card{background:var(--soft)}
@@ -163,7 +163,7 @@
     color:var(--blue);border-radius:999px;padding:3px 9px;font-size:9.5px;
     letter-spacing:.08em;text-transform:uppercase;font-weight:700}
   .kpi-row{display:flex;gap:8px;flex-wrap:wrap}
-  .kpi{border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:11px;color:var(--slate)}
+  .kpi{border:1px solid var(--line);border-radius:8px;padding:7px 11px;font-size:12px;color:var(--slate)}
   .kpi b{color:var(--ink)}
   .qa{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center}
   .qa h1{font-family:Georgia,serif;font-size:72px;font-weight:400;letter-spacing:-.04em;margin:0}
@@ -174,6 +174,20 @@
   a{color:inherit}
   .src{font-size:9px;letter-spacing:.06em;color:var(--muted);margin-top:4px}
 
+
+  .slide.tint{background:var(--soft)}
+  .rail{background:var(--blue-soft);border-left:3px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 18px}
+  .fig-scroll{overflow:auto;min-height:0;flex:1;border:1px solid var(--line);border-radius:12px;
+    background:white;padding:8px}
+  .fig-scroll img{display:block;width:auto;height:auto;max-width:none;margin:0 auto}
+  .slide img{cursor:zoom-in}
+  .hint{font-size:10px;letter-spacing:.10em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+  .lightbox{position:fixed;inset:0;background:rgba(15,23,42,.94);z-index:60;display:none;overflow:auto;padding:24px}
+  .lightbox.open{display:block}
+  .lightbox img{display:block;margin:0 auto;max-width:none;background:white}
+  .lb-close{position:fixed;top:12px;right:16px;z-index:61;border:0;background:#fff;color:#0F172A;
+    width:36px;height:36px;border-radius:50%;font-size:20px;cursor:pointer}
+  .lb-close:hover{background:#E2E8F0}
   /* ---------- notes / progress ---------- */
   #progress{position:fixed;left:0;top:0;height:2px;width:0;background:var(--blue);z-index:20;transition:width .2s ease}
   #notes{position:fixed;left:0;right:0;bottom:0;max-height:42vh;overflow:auto;background:#0F172A;color:#E2E8F0;
@@ -217,7 +231,6 @@
 <body>
 <div id="progress"></div>
 <div id="stage">
-
 <!-- 01 · TITLE -->
 <section class="slide title active" data-section="Title" data-title="Title">
   <div class="topline">
@@ -243,7 +256,7 @@
 </section>
 
 <!-- 02 · CONTENTS -->
-<section class="slide" data-section="Contents" data-title="Contents">
+<section class="slide tint" data-section="Contents" data-title="Contents">
   <span class="eyebrow">Contents</span>
   <h2>Contents</h2>
   <p class="sub">Five parts, plus an appendix for Q&amp;A.</p>
@@ -254,23 +267,23 @@
         <div class="toc-desc">Motivation, objectives, dataset, chronological split.</div>
       </a>
       <a class="toc-part" href="#7">
-        <div class="toc-top"><span class="toc-num">II</span><span class="toc-title">Exploratory analysis</span><span class="toc-range">7–14</span></div>
-        <div class="toc-desc">Missingness, outliers, distributions, categorical patterns, association, shape, redundancy.</div>
+        <div class="toc-top"><span class="toc-num">II</span><span class="toc-title">Exploratory analysis</span><span class="toc-range">7–16</span></div>
+        <div class="toc-desc">Missingness, full station heatmap, all 16 distributions, categorical splits, association, shape, redundancy.</div>
       </a>
-      <a class="toc-part" href="#15">
-        <div class="toc-top"><span class="toc-num">III</span><span class="toc-title">Modeling</span><span class="toc-range">15–19</span></div>
+      <a class="toc-part" href="#17">
+        <div class="toc-top"><span class="toc-num">III</span><span class="toc-title">Modeling</span><span class="toc-range">17–21</span></div>
         <div class="toc-desc">Pipeline, model choice, tuning, ablation.</div>
       </a>
-      <a class="toc-part" href="#20">
-        <div class="toc-top"><span class="toc-num">IV</span><span class="toc-title">Evaluation</span><span class="toc-range">20–25</span></div>
-        <div class="toc-desc">Threshold, test results, ROC/PR, bootstrap, station bias, ethics.</div>
-      </a>
-      <a class="toc-part" href="#26">
-        <div class="toc-top"><span class="toc-num">V</span><span class="toc-title">Conclusion</span><span class="toc-range">26–28</span></div>
-        <div class="toc-desc">Findings, limitations, next steps, references, Q&amp;A.</div>
+      <a class="toc-part" href="#22">
+        <div class="toc-top"><span class="toc-num">IV</span><span class="toc-title">Evaluation</span><span class="toc-range">22–28</span></div>
+        <div class="toc-desc">Threshold, test results, ROC/PR, bootstrap, station summary, station detail, ethics.</div>
       </a>
       <a class="toc-part" href="#29">
-        <div class="toc-top"><span class="toc-num">A</span><span class="toc-title">Appendix</span><span class="toc-range">29–32</span></div>
+        <div class="toc-top"><span class="toc-num">V</span><span class="toc-title">Conclusion</span><span class="toc-range">29–31</span></div>
+        <div class="toc-desc">Findings, limitations, next steps, references, Q&amp;A.</div>
+      </a>
+      <a class="toc-part" href="#32">
+        <div class="toc-top"><span class="toc-num">A</span><span class="toc-title">Appendix</span><span class="toc-range">32–35</span></div>
         <div class="toc-desc">Dataset dictionary, full matrix, tuning grids, reproducibility.</div>
       </a>
     </div>
@@ -280,7 +293,7 @@
 </section>
 
 <!-- 03 · MOTIVATION -->
-<section class="slide" data-section="Introduction" data-title="Motivation">
+<section class="slide tint" data-section="Introduction" data-title="Motivation">
   <span class="eyebrow">Introduction</span>
   <h2>Motivation</h2>
   <p class="sub">A forecast is only useful if it changes a decision. A missed rainy day and a false alarm do not cost the same.</p>
@@ -419,13 +432,38 @@
   <h2>Missing Values</h2>
   <p class="sub">Missingness follows the sensor map, not the weather. Some stations simply do not record a field.</p>
   <div class="content">
-    <div class="fig"><img src="assets/missing_share.svg" alt="Bar charts of missing share by field and number of stations fully missing each field."></div>
+    <div class="fig" style="flex:1.4"><img src="assets/missing_cleaning.svg" alt="Most incomplete fields and target class balance in the cleaned data."></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr) 1.6fr;gap:12px;margin-top:10px;align-items:start">
+      <div class="metric"><b>19</b><small>stations with no Sunshine</small></div>
+      <div class="metric"><b>16</b><small>no Evaporation</small></div>
+      <div class="metric"><b>12</b><small>no cloud sensor</small></div>
+      <div class="note">Structural, not random: entire stations are missing entire fields. Location medians with a global fallback are the right fill.</div>
+    </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>Sunshine is missing for 41% of training rows, but the reason is structural: 19 stations never record it. That is why we use location medians with a global fallback and missing flags.</p></aside>
+  <aside class="notes"><p>The cleaning figure on the left is the notebook's missingness and class-balance panel. The bottom strip gives the station counts that explain why the gaps are structural.</p></aside>
 </section>
 
-<!-- 08 · MISSINGNESS OVER TIME -->
+<!-- 08 · MISSINGNESS BY STATION -->
+<section class="slide" data-section="EDA" data-title="Missingness by Station">
+  <span class="eyebrow">EDA · 02</span>
+  <h2>Missingness by Station</h2>
+  <p class="sub">The gaps form a block structure: some stations never record a field.</p>
+  <div class="content">
+    <div class="fig" style="flex:1.6"><img src="assets/missing_heatmap_split.svg" alt="Missing share for each station and field in the training data."></div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr) 1.6fr;gap:10px;margin-top:10px;align-items:start">
+      <div class="metric"><b>19</b><small>Sunshine</small></div>
+      <div class="metric"><b>16</b><small>Evaporation</small></div>
+      <div class="metric"><b>12</b><small>Cloud</small></div>
+      <div class="metric"><b>4</b><small>Pressure</small></div>
+      <div class="note">White cells are complete; dark cells are missing. The vertical bands are stations without a sensor.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
+  <aside class="notes"><p>This is the full station-by-field heatmap from the notebook, split into two panels so all 49 stations are visible at once. The block structure is the point.</p></aside>
+</section>
+
+<!-- 09 · MISSINGNESS OVER TIME -->
 <section class="slide" data-section="EDA" data-title="Missingness over Time">
   <span class="eyebrow">EDA · 02</span>
   <h2>Missingness over Time</h2>
@@ -437,7 +475,7 @@
   <aside class="notes"><p>Among stations present in every split, Sunshine missingness rises from 42% to 74%. But the rain rate when Sunshine is missing is almost the same as when it is recorded, so the gap is not a hidden rain signal.</p></aside>
 </section>
 
-<!-- 09 · OUTLIERS -->
+<!-- 10 · OUTLIERS -->
 <section class="slide" data-section="EDA" data-title="Outliers">
   <span class="eyebrow">EDA · 03</span>
   <h2>Outliers</h2>
@@ -475,37 +513,69 @@
   <aside class="notes"><p>We checked the extremes against known events. Deleting them would bias the model against heavy rain. The tree model is robust to skew; the linear model gets median imputation.</p></aside>
 </section>
 
-<!-- 10 · DISTRIBUTIONS -->
+<!-- 11 · DISTRIBUTIONS -->
 <section class="slide" data-section="EDA" data-title="Distributions">
   <span class="eyebrow">EDA · 04</span>
   <h2>Distributions</h2>
-  <p class="sub">Rain days are more humid, less sunny, cloudier, and have lower pressure.</p>
+  <p class="sub">All 16 numeric fields, comparing days followed by rain with days followed by no rain.</p>
   <div class="content">
-    <div class="fig"><img src="assets/distributions.svg" alt="Distributions of humidity, sunshine, pressure and cloud for rain and no-rain days."></div>
+    <div class="split" style="grid-template-columns:1.3fr .7fr;margin-top:2px">
+      <div class="fig"><img src="assets/numeric_all.svg" alt="Four by four grid of distributions for all 16 numeric features, rain versus no rain."></div>
+      <div class="stack" style="justify-content:center">
+        <div class="note"><b>Humidity3pm</b> separates the classes most clearly.</div>
+        <div class="note"><b>Sunshine:</b> rain days have fewer bright hours.</div>
+        <div class="note"><b>Cloud cover:</b> more cloud, more rain tomorrow.</div>
+        <div class="note"><b>Pressure:</b> lower before rain.</div>
+        <div class="hint">Click to enlarge</div>
+      </div>
+    </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>Humidity at 3pm separates the classes most clearly. Cloud cover is monotonic: more cloud means more rain tomorrow. These are the variables the model leans on.</p></aside>
+  <aside class="notes"><p>This is the notebook's full 4 by 4 numeric distribution figure, not a selected subset. The right rail points to the four clearest separations.</p></aside>
 </section>
 
-<!-- 11 · CATEGORICAL PATTERNS -->
-<section class="slide" data-section="EDA" data-title="Categorical Patterns">
+<!-- 12 · RAIN RATE BY STATION -->
+<section class="slide" data-section="EDA" data-title="Rain Rate by Station">
   <span class="eyebrow">EDA · 05</span>
-  <h2>Categorical Patterns</h2>
-  <p class="sub">Rain today is the strongest categorical split; place and season matter, wind direction less.</p>
+  <h2>Rain Rate by Station</h2>
+  <p class="sub">Across 49 stations, the rain rate ranges from 7.1% to 36.5%.</p>
   <div class="content">
-    <div class="fig"><img src="assets/categorical.svg" alt="Rain rate by station, by RainToday, and by month."></div>
+    <div class="fig" style="flex:1.6"><img src="assets/categorical_location_split.svg" alt="Rain rate by station with 95% Wilson intervals, split into two panels."></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:12px;margin-top:10px;align-items:start">
+      <div class="metric hl"><b>0.154</b><small>Cramér's V for Location</small></div>
+      <div class="metric"><b>22.6%</b><small>overall train rain rate</small></div>
+      <div class="note">Location is a real source of heterogeneity; it cannot be represented in a numeric correlation matrix.</div>
+    </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>Rain today splits the data from 15.1% to 46.9%. Station rain rates range from 7.1% to 36.5%, so location is a real source of heterogeneity. Wind direction is weaker than people expect.</p></aside>
+  <aside class="notes"><p>The station panel is the first figure from the notebook's categorical cell. All 49 stations are shown, split across two panels, with Wilson intervals.</p></aside>
 </section>
 
-<!-- 12 · ASSOCIATION -->
+<!-- 13 · SEASON, WIND, RAINTODAY -->
+<section class="slide" data-section="EDA" data-title="Season, Wind, RainToday">
+  <span class="eyebrow">EDA · 06</span>
+  <h2>Season, Wind, RainToday</h2>
+  <p class="sub">Rain today is the strongest categorical split; season and wind direction matter less.</p>
+  <div class="content">
+    <div class="fig"><img src="assets/categorical_grid.svg" alt="Rain rate by month, wind direction and RainToday with Wilson intervals."></div>
+    <div style="display:flex;gap:10px;margin-top:8px">
+      <div class="kpi"><b>Rain today</b> 15.1% vs 46.9%</div>
+      <div class="kpi"><b>Month</b> 18.0%–27.3%</div>
+      <div class="kpi"><b>Wind</b> Cramér's V 0.09–0.13</div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
+  <aside class="notes"><p>This is the second figure from the notebook's categorical cell: month, all three wind directions, RainToday, and the notes panel. Nothing is omitted.</p></aside>
+</section>
+
+<!-- 14 · ASSOCIATION WITH THE TARGET -->
 <section class="slide" data-section="EDA" data-title="Association with the Target">
   <span class="eyebrow">EDA · 06</span>
   <h2>Association with the Target</h2>
   <p class="sub">Pearson is not enough: rank, AUC, and mutual information tell different stories.</p>
   <div class="content">
     <div class="fig"><img src="assets/association.svg" alt="Spearman correlation, univariate ROC-AUC and mutual information for each numeric feature."></div>
+    <div class="hint">Click the figure to enlarge</div>
     <details class="math">
       <summary>Show formulas</summary>
       <div class="eq">$$ \rho_s = 1-\frac{6\sum_i d_i^2}{n(n^2-1)}, \qquad V=\sqrt{\frac{\chi^2}{n\,\min(r-1,\,k-1)}} $$</div>
@@ -517,24 +587,31 @@
   <aside class="notes"><p>Rainfall is the clean example: Pearson 0.245 but Spearman 0.338 because the distribution is skewed. Sunshine and Humidity3pm lead on AUC. AUC ignores direction, so we show the sign separately.</p></aside>
 </section>
 
-<!-- 13 · RELATIONSHIP SHAPE -->
+<!-- 15 · RELATIONSHIP SHAPE -->
 <section class="slide" data-section="EDA" data-title="Relationship Shape">
-  <span class="eyebrow">EDA · 07</span>
+  <span class="eyebrow">EDA · 08</span>
   <h2>Relationship Shape</h2>
-  <p class="sub">Decile curves show shape and curvature; AUC cannot.</p>
+  <p class="sub">All nine decile curves with Wilson intervals; AUC cannot show curvature.</p>
   <div class="content">
-    <div class="fig"><img src="assets/binned.svg" alt="Decile rain-rate curves with Wilson intervals for Sunshine, Humidity3pm, Rainfall and Temp9am."></div>
-    <details class="math">
-      <summary>Show formula</summary>
-      <div class="eq">$$ \frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}} $$</div>
-      <div class="mnote">Wilson score interval for each decile's rain rate; whiskers are 95% intervals.</div>
-    </details>
+    <div class="split" style="grid-template-columns:1.3fr .7fr;margin-top:2px">
+      <div class="fig"><img src="assets/binned_all.svg" alt="Nine decile rain-rate curves with 95% Wilson intervals."></div>
+      <div class="stack" style="justify-content:center">
+        <div class="note"><b>Monotonic:</b> Sunshine, Humidity3pm, Cloud9am/3pm, Pressure.</div>
+        <div class="note"><b>Mostly monotonic:</b> Rainfall (bin ρ +0.70).</div>
+        <div class="note amber"><b>Non-monotonic:</b> Temp9am (bin ρ −0.50).</div>
+        <details class="math">
+          <summary>Show formula</summary>
+          <div class="eq">$$ \frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}{1+\frac{z^2}{n}} $$</div>
+          <div class="mnote">Wilson score interval for each decile's rain rate; whiskers are 95% intervals.</div>
+        </details>
+      </div>
+    </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
-  <aside class="notes"><p>Sunshine, humidity and cloud are monotone. Rainfall is mostly monotone but compressed at the low end. Temp9am is non-monotone, which is exactly the kind of pattern a linear term misses.</p></aside>
+  <aside class="notes"><p>This is the notebook's full 3 by 3 decile figure: nine features, not four. The right rail summarises the shapes.</p></aside>
 </section>
 
-<!-- 14 · CORRELATION AND REDUNDANCY -->
+<!-- 16 · CORRELATION AND REDUNDANCY -->
 <section class="slide" data-section="EDA" data-title="Correlation and Redundancy">
   <span class="eyebrow">EDA · 08</span>
   <h2>Correlation and Redundancy</h2>
@@ -555,6 +632,7 @@
           <div class="metric"><b>45.6%</b><small>complete rows</small></div>
         </div>
         <div class="note">Pearson and Spearman agree on the near-duplicates. The appendix shows both matrices.</div>
+        <div class="hint">Click the matrix to enlarge</div>
       </div>
     </div>
   </div>
@@ -562,7 +640,7 @@
   <aside class="notes"><p>The condition number is high because temperature and pressure come in near-duplicate pairs. A linear model needs regularisation; trees can ignore redundant splits. The matrix is lower-triangular and includes the target.</p></aside>
 </section>
 
-<!-- 15 · PREPROCESSING PIPELINE -->
+<!-- 17 · PREPROCESSING PIPELINE -->
 <section class="slide" data-section="Modeling" data-title="Preprocessing Pipeline">
   <span class="eyebrow">Modeling · 01</span>
   <h2>Preprocessing Pipeline</h2>
@@ -597,12 +675,12 @@
   <aside class="notes"><p>This is the leak-safety slide. The imputer is part of the pipeline, so every grid-search fit recomputes it on that fold. HistGB handles missing values natively, which is why it does not need the imputer.</p></aside>
 </section>
 
-<!-- 16 · MODEL CHOICE -->
+<!-- 18 · MODEL CHOICE -->
 <section class="slide" data-section="Modeling" data-title="Model Choice">
   <span class="eyebrow">Modeling · 02</span>
   <h2>Model Choice</h2>
   <p class="sub">A simple, explainable baseline and a stronger nonlinear model.</p>
-  <div class="content">
+  <div class="content center">
     <div class="cards two" style="margin-top:2px">
       <div class="card">
         <div class="kicker">Baseline</div>
@@ -631,7 +709,7 @@
   <aside class="notes"><p>The linear model is the fair baseline. HistGB is the main model because the EDA shows curvature and interactions, and because it handles the structural gaps without imputation.</p></aside>
 </section>
 
-<!-- 17 · VALIDATION AND TUNING -->
+<!-- 19 · VALIDATION AND TUNING -->
 <section class="slide" data-section="Modeling" data-title="Validation and Tuning">
   <span class="eyebrow">Modeling · 03</span>
   <h2>Validation and Tuning</h2>
@@ -655,12 +733,12 @@
   <aside class="notes"><p>The simplicity rule avoids picking a huge model for a tiny validation gain. The final model is refit on train plus validation before the single test evaluation.</p></aside>
 </section>
 
-<!-- 18 · TUNING RESULTS -->
+<!-- 20 · TUNING RESULTS -->
 <section class="slide" data-section="Modeling" data-title="Tuning Results">
   <span class="eyebrow">Modeling · 04</span>
   <h2>Tuning Results</h2>
   <p class="sub">The model family matters more than a small tuning gain.</p>
-  <div class="content">
+  <div class="content center">
     <table class="tbl" style="margin-top:4px">
       <tr><th>Model</th><th>Configuration</th><th class="num">Val ROC-AUC</th><th class="num">Val PR-AUC</th></tr>
       <tr><td>LogReg</td><td>C = 0.1 · Location median · heavy kept</td><td class="num">0.8686</td><td class="num">0.6762</td></tr>
@@ -678,7 +756,7 @@
   <aside class="notes"><p>The top grid point is 0.8949, but the simplest model within 0.001 is 0.8941 and far smaller. The gap between families — 0.8686 vs 0.8941 — is the real story.</p></aside>
 </section>
 
-<!-- 19 · ABLATION -->
+<!-- 21 · ABLATION -->
 <section class="slide" data-section="Modeling" data-title="Ablation">
   <span class="eyebrow">Modeling · 05</span>
   <h2>Ablation</h2>
@@ -704,7 +782,7 @@
   <aside class="notes"><p>This is the evidence behind the missing-value strategy. The heavy fields are not noise: dropping them hurts. Location medians and flags recover a little more.</p></aside>
 </section>
 
-<!-- 20 · THRESHOLD -->
+<!-- 22 · THRESHOLD SELECTION -->
 <section class="slide" data-section="Evaluation" data-title="Threshold Selection">
   <span class="eyebrow">Evaluation · 01</span>
   <h2>Threshold Selection</h2>
@@ -728,7 +806,7 @@
   <aside class="notes"><p>Choosing the threshold on the test set would leak. The out-of-fold curve gives 0.562. F1 is a reasonable default, but the cost-sensitive choice would depend on the user.</p></aside>
 </section>
 
-<!-- 21 · TEST RESULTS -->
+<!-- 23 · TEST RESULTS -->
 <section class="slide" data-section="Evaluation" data-title="Test Results">
   <span class="eyebrow">Evaluation · 02</span>
   <h2>Test Results</h2>
@@ -753,7 +831,7 @@
   <aside class="notes"><p>At the chosen threshold the model catches 75% of rainy days but with many false alarms. The confusion matrix makes the trade-off concrete: 2,353 false alarms, 1,260 misses.</p></aside>
 </section>
 
-<!-- 22 · ROC AND PR -->
+<!-- 24 · ROC AND PR CURVES -->
 <section class="slide" data-section="Evaluation" data-title="ROC and PR Curves">
   <span class="eyebrow">Evaluation · 03</span>
   <h2>ROC and PR Curves</h2>
@@ -775,7 +853,7 @@
   <aside class="notes"><p>With a 23.7% positive rate, the PR curve is the more honest view. HistGB is above LogReg at essentially every threshold, and the AP gap is 0.064.</p></aside>
 </section>
 
-<!-- 23 · BOOTSTRAP -->
+<!-- 25 · BOOTSTRAP -->
 <section class="slide" data-section="Evaluation" data-title="Bootstrap">
   <span class="eyebrow">Evaluation · 04</span>
   <h2>Bootstrap</h2>
@@ -804,7 +882,7 @@
   <aside class="notes"><p>The AUC interval is narrow and the paired difference never crosses zero. The caveat is independence: adjacent days are correlated, so a block bootstrap would give slightly wider intervals.</p></aside>
 </section>
 
-<!-- 24 · PERFORMANCE BY STATION -->
+<!-- 26 · PERFORMANCE BY STATION -->
 <section class="slide" data-section="Evaluation" data-title="Performance by Station">
   <span class="eyebrow">Evaluation · 05</span>
   <h2>Performance by Station</h2>
@@ -832,8 +910,29 @@
   <aside class="notes"><p>The spread is large. Stations with more rain are easier to rank, and stations without a Sunshine sensor do slightly worse. This is a fairness issue, not just a modelling detail.</p></aside>
 </section>
 
-<!-- 25 · ETHICS AND BIAS -->
-<section class="slide" data-section="Evaluation" data-title="Ethics and Bias">
+<!-- 27 · STATION DETAIL -->
+<section class="slide" data-section="Evaluation" data-title="Station Detail">
+  <span class="eyebrow">Evaluation · 06</span>
+  <h2>Station Detail</h2>
+  <p class="sub">The full 49-station ranking; colour marks stations without a Sunshine sensor.</p>
+  <div class="content">
+    <div class="fig" style="flex:1.6"><img src="assets/station_bars_split.svg" alt="Test ROC-AUC for all 49 stations, split into two panels."></div>
+    <div style="display:grid;grid-template-columns:1.15fr 1.1fr 1.45fr;gap:12px;margin-top:10px;align-items:start">
+      <table class="tbl compact">
+        <tr><th>Group</th><th class="num">AUC</th><th class="num">Recall</th></tr>
+        <tr><td>Has Sunshine</td><td class="num">0.8934</td><td class="num">0.762</td></tr>
+        <tr><td>No Sunshine sensor</td><td class="num">0.8880</td><td class="num">0.735</td></tr>
+      </table>
+      <div class="note">Newcastle is lowest at 0.727; Uluru is highest at 0.962.</div>
+      <div class="note amber">One overall score hides this spread; report per station. Orange bars mark stations without a Sunshine sensor.</div>
+    </div>
+  </div>
+  <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
+  <aside class="notes"><p>This is the notebook's full 49-station bar chart, split into two panels. Every station is visible. Colour marks stations that never record Sunshine.</p></aside>
+</section>
+
+<!-- 28 · ETHICS AND BIAS -->
+<section class="slide tint" data-section="Evaluation" data-title="Ethics and Bias">
   <span class="eyebrow">Evaluation · 06</span>
   <h2>Ethics and Bias</h2>
   <p class="sub">A good score is not the same as a fair or useful forecast.</p>
@@ -863,8 +962,8 @@
   <aside class="notes"><p>Privacy is minimal because the data is about weather, not people. The real issue is fairness across stations and the cost asymmetry at the threshold.</p></aside>
 </section>
 
-<!-- 26 · CONCLUSION -->
-<section class="slide" data-section="Conclusion" data-title="Conclusion">
+<!-- 29 · CONCLUSION -->
+<section class="slide tint" data-section="Conclusion" data-title="Conclusion">
   <span class="eyebrow">Conclusion</span>
   <h2>Conclusion</h2>
   <p class="sub">What we found, what limits it, and what we would do next.</p>
@@ -896,12 +995,12 @@
   <aside class="notes"><p>Close on the decision framing: the model ranks risk well, but the threshold and the station-level differences have to be owned by the user.</p></aside>
 </section>
 
-<!-- 27 · REFERENCES -->
+<!-- 30 · REFERENCES -->
 <section class="slide" data-section="References" data-title="References">
   <span class="eyebrow">References</span>
   <h2>References</h2>
   <div class="content">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;font-size:9.4px;line-height:1.35;color:var(--slate)">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 26px;font-size:11.3px;line-height:1.5;color:var(--slate)">
       <p>Australian Bureau of Meteorology. (n.d.). <i>Climate data online.</i> http://www.bom.gov.au/climate/data/</p>
       <p>Efron, B., &amp; Tibshirani, R. J. (1993). <i>An introduction to the bootstrap.</i> Chapman &amp; Hall/CRC.</p>
       <p>European Union. (2016). Regulation (EU) 2016/679 (General Data Protection Regulation). <i>Official Journal of the EU.</i></p>
@@ -926,8 +1025,8 @@
   <aside class="notes"><p>References follow the report. The data and code links are on this slide and in the appendix.</p></aside>
 </section>
 
-<!-- 28 · Q&A -->
-<section class="slide" data-section="Q&amp;A" data-title="Questions">
+<!-- 31 · QUESTIONS -->
+<section class="slide tint" data-section="Q&amp;A" data-title="Questions">
   <div class="qa">
     <span class="eyebrow">Q&amp;A</span>
     <h1>Questions</h1>
@@ -935,16 +1034,16 @@
     <div class="links">
       <a href="https://github.com/jerlongg/rain-in-australia-analysis">GitHub repository</a>
       <span>·</span>
-      <a href="#29">Appendix</a>
+      <a href="#32">Appendix</a>
       <span>·</span>
-      <a href="#27">References</a>
+      <a href="#30">References</a>
     </div>
   </div>
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
   <aside class="notes"><p>Appendix slides 29–32 are the backup: dictionary, full correlation, tuning grids and stations, reproducibility and metric definitions.</p></aside>
 </section>
 
-<!-- 29 · APPENDIX: DICTIONARY -->
+<!-- 32 · DATASET DICTIONARY -->
 <section class="slide" data-section="Appendix" data-title="Dataset Dictionary">
   <span class="eyebrow">Appendix · A1</span>
   <h2>Dataset Dictionary</h2>
@@ -973,7 +1072,7 @@
   <aside class="notes"><p>The dictionary matches the report appendix. The target is a binary indicator for more than 1 mm of rain the next day.</p></aside>
 </section>
 
-<!-- 30 · APPENDIX: FULL CORRELATION -->
+<!-- 33 · FULL CORRELATION -->
 <section class="slide" data-section="Appendix" data-title="Full Correlation">
   <span class="eyebrow">Appendix · A2</span>
   <h2>Full Correlation</h2>
@@ -985,7 +1084,7 @@
   <aside class="notes"><p>The two matrices agree on the near-duplicate temperature and pressure pairs. The biggest Pearson–Spearman gaps are the skewed Rainfall pairs.</p></aside>
 </section>
 
-<!-- 31 · APPENDIX: TUNING AND STATIONS -->
+<!-- 34 · TUNING AND STATIONS -->
 <section class="slide" data-section="Appendix" data-title="Tuning and Stations">
   <span class="eyebrow">Appendix · A3</span>
   <h2>Tuning and Stations</h2>
@@ -1037,7 +1136,7 @@
   <aside class="notes"><p>The full 16 and 24 fit grids are in the notebook and the saved CSV files. The selected HistGB is the simplest row within 0.001 of the top.</p></aside>
 </section>
 
-<!-- 32 · APPENDIX: REPRODUCIBILITY -->
+<!-- 35 · REPRODUCIBILITY -->
 <section class="slide" data-section="Appendix" data-title="Reproducibility">
   <span class="eyebrow">Appendix · A4</span>
   <h2>Reproducibility</h2>
@@ -1078,7 +1177,12 @@
   <div class="foot"><span>Group 1 · INS 605</span><span class="pg"></span></div>
   <aside class="notes"><p>The local run is the source of truth for this deck. The Colab threshold is different because the environment changed, not because the ranking changed.</p></aside>
 </section>
+</div>
 
+
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button class="lb-close" id="lb-close" aria-label="Close enlarged figure">×</button>
+  <img id="lb-img" alt="">
 </div>
 
 <div id="notes" aria-hidden="true">
@@ -1130,7 +1234,7 @@
     else if (k === 'End') { e.preventDefault(); show(slides.length - 1); }
     else if (k.toLowerCase() === 'f') { e.preventDefault(); toggleFullscreen(); }
     else if (k.toLowerCase() === 'n') { e.preventDefault(); document.body.classList.toggle('notes-open'); }
-    else if (k === 'Escape') { document.body.classList.remove('notes-open'); }
+    else if (k === 'Escape') { document.body.classList.remove('notes-open'); closeLightbox(); }
   });
 
   document.getElementById('prev').addEventListener('click', () => show(cur - 1));
@@ -1147,6 +1251,22 @@
       if (d.open && window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([d]);
     });
   });
+
+
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lb-img');
+  function closeLightbox() { lb.classList.remove('open'); lbImg.removeAttribute('src'); }
+  document.querySelectorAll('.slide img').forEach((img) => {
+    img.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lbImg.src = img.src;
+      lbImg.alt = img.alt || '';
+      lb.classList.add('open');
+      lb.scrollTop = 0; lb.scrollLeft = 0;
+    });
+  });
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  lb.addEventListener('click', (e) => { if (e.target === lb) closeLightbox(); });
 
   const start = parseInt(location.hash.replace('#', ''), 10);
   show(Number.isNaN(start) ? 0 : start - 1, false);
